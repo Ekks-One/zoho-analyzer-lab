@@ -1,0 +1,1612 @@
+[
+  {
+    "ticket_id": "synthetic-001",
+    "ticket_number": "SYN-1001",
+    "subject": "Microsoft 365 sign-in loop after phone replacement",
+    "description": "Employee Mara Fenwick received a replacement mobile phone and can no longer access work email. Outlook repeatedly requests approval from the authenticator app, but the approval notification is still associated with the previous device. Desktop email remains accessible, although the employee is concerned about losing access after signing out.",
+    "status": "being_worked_on",
+    "priority": "high",
+    "department_id": null,
+    "account_id": "account-001",
+    "account_name": "Silverfern Advisory Group",
+    "category": "Identity and access",
+    "tags": [],
+    "assigned_technician_name": "Nolan Vey",
+    "created_at": "2026-09-08T08:42:00-07:00",
+    "updated_at": "2026-09-09T11:25:00-07:00",
+    "resolved_at": null,
+    "resolution": null,
+    "original_url": "https://desk.example.invalid/agent/tickets/SYN-1001",
+    "conversations": [
+      {
+        "message_id": "synthetic-001-message-01",
+        "channel": "email",
+        "author_name": "Mara Fenwick",
+        "body": "I switched phones yesterday. Outlook asks me to approve my login, but nothing appears on the new phone. The old phone has already been returned.",
+        "created_at": "2026-09-08T08:42:00-07:00"
+      },
+      {
+        "message_id": "synthetic-001-message-02",
+        "channel": "private_message",
+        "author_name": "Nolan Vey",
+        "body": "Reviewed available authentication methods in the admin portal. Existing registration still references a previous device. Need to confirm identity with the authorized company contact before changing authentication methods.",
+        "created_at": "2026-09-08T09:18:00-07:00"
+      },
+      {
+        "message_id": "synthetic-001-message-03",
+        "channel": "email",
+        "author_name": "Nolan Vey",
+        "body": "The new authentication registration has been completed. Please test Outlook and Teams on your mobile device and let us know whether either application continues prompting.",
+        "created_at": "2026-09-09T11:25:00-07:00"
+      }
+    ],
+    "time_entries": [
+      {
+        "time_entry_id": "synthetic-001-time-01",
+        "technician_name": "Nolan Vey",
+        "notes": "- Reviewed Entra ID user sign-in records.\n- Confirmed the mobile device change with an authorized representative.\n- Initiated authentication-method re-registration.\n- User unavailable to complete enrollment during first call.",
+        "duration_seconds": 1475,
+        "logged_at": "2026-09-08T09:21:00-07:00"
+      },
+      {
+        "time_entry_id": "synthetic-001-time-02",
+        "technician_name": "Nolan Vey",
+        "notes": "Assisted employee with registering the replacement device using Microsoft Authenticator. User successfully completed an authentication challenge in the browser. Outlook mobile was configured again, but a secondary sign-in request appeared during mailbox synchronization. Requested an additional test before closing the ticket.",
+        "duration_seconds": 1870,
+        "logged_at": "2026-09-09T11:12:00-07:00"
+      }
+    ],
+    "inferred_products": [
+      "Microsoft 365",
+      "Microsoft Authenticator",
+      "Entra ID",
+      "Outlook"
+    ]
+  },
+  {
+    "ticket_id": "synthetic-002",
+    "ticket_number": "SYN-1002",
+    "subject": "Conditional Access blocks sign-in from a replacement laptop",
+    "description": "Employee Theo Marr can sign into Microsoft 365 from a personal phone but receives an organization access restriction when opening company applications on a newly issued Windows laptop. The laptop was deployed earlier the same morning. The user reports that the same credentials worked on the previous workstation.",
+    "status": "escalated",
+    "priority": "high",
+    "department_id": null,
+    "account_id": "account-002",
+    "account_name": "Brindle Peak Analytics",
+    "category": "Identity and access",
+    "tags": [],
+    "assigned_technician_name": "Elara Moss",
+    "created_at": "2026-09-10T10:14:00-07:00",
+    "updated_at": "2026-09-11T14:38:00-07:00",
+    "resolved_at": null,
+    "resolution": null,
+    "original_url": "https://desk.example.invalid/agent/tickets/SYN-1002",
+    "conversations": [
+      {
+        "message_id": "synthetic-002-message-01",
+        "channel": "email",
+        "author_name": "Theo Marr",
+        "body": "My new laptop says access is blocked by the organization. I can still sign in to Microsoft on my phone.",
+        "created_at": "2026-09-10T10:14:00-07:00"
+      },
+      {
+        "message_id": "synthetic-002-message-02",
+        "channel": "private_message",
+        "author_name": "Elara Moss",
+        "body": "Authentication succeeds, but sign-in records show a device compliance requirement was not satisfied. Current registration state does not match the expected managed-device state.",
+        "created_at": "2026-09-10T11:06:00-07:00"
+      },
+      {
+        "message_id": "synthetic-002-message-03",
+        "channel": "private_message",
+        "author_name": "Elara Moss",
+        "body": "Escalated to endpoint administration. Device enrollment appears incomplete. Do not change Conditional Access policy without approval.",
+        "created_at": "2026-09-11T14:38:00-07:00"
+      }
+    ],
+    "time_entries": [
+      {
+        "time_entry_id": "synthetic-002-time-01",
+        "technician_name": "Elara Moss",
+        "notes": "Reviewed account status, sign-in history, and device registration. Verified that password authentication succeeded. Checked the laptop's work account connection and collected enrollment diagnostics. Local troubleshooting did not establish compliant-device status.",
+        "duration_seconds": 2300,
+        "logged_at": "2026-09-10T11:12:00-07:00"
+      },
+      {
+        "time_entry_id": "synthetic-002-time-02",
+        "technician_name": "Elara Moss",
+        "notes": "- Rechecked device registration.\n- Confirmed policy block remains.\n- Submitted diagnostics to endpoint administrator.\n- Waiting on device-management review.",
+        "duration_seconds": 1065,
+        "logged_at": "2026-09-11T14:30:00-07:00"
+      }
+    ],
+    "inferred_products": [
+      "Microsoft 365",
+      "Entra ID",
+      "Conditional Access",
+      "Windows 11"
+    ]
+  },
+  {
+    "ticket_id": "synthetic-003",
+    "ticket_number": "SYN-1003",
+    "subject": "Shared mailbox access missing after role change",
+    "description": "A recently reassigned employee cannot open the department's shared mailbox. The mailbox previously appeared automatically in Outlook but is no longer listed. The employee believes the issue started after account permissions were modified.",
+    "status": "closed",
+    "priority": "medium",
+    "department_id": null,
+    "account_id": "account-003",
+    "account_name": "Tanglewood Fabrication",
+    "category": "Identity and access",
+    "tags": [],
+    "assigned_technician_name": "Priya Solen",
+    "created_at": "2026-09-14T09:05:00-07:00",
+    "updated_at": "2026-09-14T16:20:00-07:00",
+    "resolved_at": "2026-09-14T16:20:00-07:00",
+    "resolution": "Authorized mailbox delegation was updated. User confirmed successful access through Outlook on the web.",
+    "original_url": "https://desk.example.invalid/agent/tickets/SYN-1003",
+    "conversations": [
+      {
+        "message_id": "synthetic-003-message-01",
+        "channel": "email",
+        "author_name": "Iris Bellane",
+        "body": "I'm now helping with purchasing, but the purchasing mailbox isn't showing in Outlook. My regular email works.",
+        "created_at": "2026-09-14T09:05:00-07:00"
+      },
+      {
+        "message_id": "synthetic-003-message-02",
+        "channel": "private_message",
+        "author_name": "Priya Solen",
+        "body": "Manager approved access. Checked mailbox delegation; the employee was not listed under Full Access permissions.",
+        "created_at": "2026-09-14T10:11:00-07:00"
+      },
+      {
+        "message_id": "synthetic-003-message-03",
+        "channel": "email",
+        "author_name": "Iris Bellane",
+        "body": "I can see the purchasing inbox in the web version now. I also opened a message successfully.",
+        "created_at": "2026-09-14T15:48:00-07:00"
+      }
+    ],
+    "time_entries": [
+      {
+        "time_entry_id": "synthetic-003-time-01",
+        "technician_name": "Priya Solen",
+        "notes": "Verified written approval, reviewed shared mailbox delegation, added the approved account to the appropriate access group, and requested a browser-based access test. Desktop Outlook did not immediately display the mailbox.",
+        "duration_seconds": 1600,
+        "logged_at": "2026-09-14T10:20:00-07:00"
+      },
+      {
+        "time_entry_id": "synthetic-003-time-02",
+        "technician_name": "Priya Solen",
+        "notes": "Confirmed web access with user; advised that Outlook desktop may require additional time to update. Closed following confirmation of mailbox access.\n## Group 2 — Intermittent Workstation Connectivity\nThese three tickets describe unstable connectivity, with different evidence concerning wired networking, wireless roaming, and local network hardware.",
+        "duration_seconds": 725,
+        "logged_at": "2026-09-14T16:02:00-07:00"
+      }
+    ],
+    "inferred_products": [
+      "Microsoft 365",
+      "Exchange Online",
+      "Outlook"
+    ]
+  },
+  {
+    "ticket_id": "synthetic-004",
+    "ticket_number": "SYN-1004",
+    "subject": "Workstation loses network during large file transfers",
+    "description": "A drafting workstation randomly disconnects from the office network when transferring large project folders to a shared drive. The network icon changes to disconnected and returns after several seconds. Regular web browsing usually works.",
+    "status": "being_worked_on",
+    "priority": "high",
+    "department_id": null,
+    "account_id": "account-004",
+    "account_name": "Larkspur Ridge Design",
+    "category": "Networking and connectivity",
+    "tags": [],
+    "assigned_technician_name": "Nolan Vey",
+    "created_at": "2026-09-16T13:16:00-07:00",
+    "updated_at": "2026-09-18T10:08:00-07:00",
+    "resolved_at": null,
+    "resolution": null,
+    "original_url": "https://desk.example.invalid/agent/tickets/SYN-1004",
+    "conversations": [
+      {
+        "message_id": "synthetic-004-message-01",
+        "channel": "email",
+        "author_name": "Calen Oris",
+        "body": "Every time I move a large batch of drawings, the shared drive drops. Sometimes it reconnects by itself, but occasionally I have to reopen the folder.",
+        "created_at": "2026-09-16T13:16:00-07:00"
+      },
+      {
+        "message_id": "synthetic-004-message-02",
+        "channel": "private_message",
+        "author_name": "Nolan Vey",
+        "body": "Adapter event history includes link-down events. No confirmed switch issue yet. Need to compare behavior on another cable and switch port.",
+        "created_at": "2026-09-16T14:44:00-07:00"
+      },
+      {
+        "message_id": "synthetic-004-message-03",
+        "channel": "email",
+        "author_name": "Calen Oris",
+        "body": "The folder transfer froze again this morning. It happened after approximately ten minutes.",
+        "created_at": "2026-09-18T10:08:00-07:00"
+      }
+    ],
+    "time_entries": [
+      {
+        "time_entry_id": "synthetic-004-time-01",
+        "technician_name": "Nolan Vey",
+        "notes": "- Reviewed Windows Event Viewer and Ethernet adapter status.\n- Reproduced a brief link interruption during a large SMB transfer.\n- Replaced the patch cable.\n- Updated network adapter driver.\n- Short transfer completed; extended stability not established.",
+        "duration_seconds": 2535,
+        "logged_at": "2026-09-16T15:00:00-07:00"
+      },
+      {
+        "time_entry_id": "synthetic-004-time-02",
+        "technician_name": "Nolan Vey",
+        "notes": "Customer reported recurrence after prior changes. Collected another event log and checked adapter power management. Disabled the power-saving option for testing. Planned a switch-port change after coordinating with the office contact. No confirmed repair yet.",
+        "duration_seconds": 1790,
+        "logged_at": "2026-09-18T09:50:00-07:00"
+      }
+    ],
+    "inferred_products": [
+      "Windows 11",
+      "Ethernet",
+      "SMB"
+    ]
+  },
+  {
+    "ticket_id": "synthetic-005",
+    "ticket_number": "SYN-1005",
+    "subject": "Laptop disconnects from wireless network between conference rooms",
+    "description": "A consultant's laptop loses Wi-Fi while moving between two meeting spaces. Teams calls disconnect briefly, although other employees report no consistent interruption. The problem is worse after the laptop wakes from sleep.",
+    "status": "awaiting_customer",
+    "priority": "medium",
+    "department_id": null,
+    "account_id": "account-005",
+    "account_name": "Glassmere Consulting",
+    "category": "Networking and connectivity",
+    "tags": [],
+    "assigned_technician_name": "Elara Moss",
+    "created_at": "2026-09-21T08:58:00-07:00",
+    "updated_at": "2026-09-22T13:22:00-07:00",
+    "resolved_at": null,
+    "resolution": null,
+    "original_url": "https://desk.example.invalid/agent/tickets/SYN-1005",
+    "conversations": [
+      {
+        "message_id": "synthetic-005-message-01",
+        "channel": "email",
+        "author_name": "Seren Wold",
+        "body": "The Wi-Fi keeps cutting out when I move from my desk to the conference room. It also disconnects after I open the lid sometimes.",
+        "created_at": "2026-09-21T08:58:00-07:00"
+      },
+      {
+        "message_id": "synthetic-005-message-02",
+        "channel": "private_message",
+        "author_name": "Elara Moss",
+        "body": "Wireless report shows disconnect and reconnect events near the reported times. Roaming behavior may be involved, but the affected laptop was not available for a live walk-through.",
+        "created_at": "2026-09-21T12:14:00-07:00"
+      },
+      {
+        "message_id": "synthetic-005-message-03",
+        "channel": "email",
+        "author_name": "Elara Moss",
+        "body": "Could you test moving between the two rooms once more and provide the approximate time of any interruption?",
+        "created_at": "2026-09-22T13:22:00-07:00"
+      }
+    ],
+    "time_entries": [
+      {
+        "time_entry_id": "synthetic-005-time-01",
+        "technician_name": "Elara Moss",
+        "notes": "Generated a Windows wireless network report, checked driver version, and reviewed the connection history. Compared observations with reports from other users. No office-wide wireless outage identified.",
+        "duration_seconds": 1985,
+        "logged_at": "2026-09-21T12:20:00-07:00"
+      },
+      {
+        "time_entry_id": "synthetic-005-time-02",
+        "technician_name": "Elara Moss",
+        "notes": "Requested controlled roaming test. Waiting for user.",
+        "duration_seconds": 580,
+        "logged_at": "2026-09-22T13:16:00-07:00"
+      }
+    ],
+    "inferred_products": [
+      "Windows 11",
+      "Wi-Fi",
+      "Microsoft Teams"
+    ]
+  },
+  {
+    "ticket_id": "synthetic-006",
+    "ticket_number": "SYN-1006",
+    "subject": "Desk computer intermittently shows no internet connection",
+    "description": "Reception workstation occasionally reports no internet access while neighboring computers remain online. Restarting the computer sometimes restores connectivity. The receptionist reports that the issue began following a desk relocation.",
+    "status": "closed",
+    "priority": "medium",
+    "department_id": null,
+    "account_id": "account-006",
+    "account_name": "Northwillow Supply",
+    "category": "Networking and connectivity",
+    "tags": [],
+    "assigned_technician_name": "Priya Solen",
+    "created_at": "2026-09-23T09:32:00-07:00",
+    "updated_at": "2026-09-30T15:42:00-07:00",
+    "resolved_at": "2026-09-30T15:42:00-07:00",
+    "resolution": "Closed administratively after three unanswered requests to schedule additional testing. Connectivity was not confirmed stable.",
+    "original_url": "https://desk.example.invalid/agent/tickets/SYN-1006",
+    "conversations": [
+      {
+        "message_id": "synthetic-006-message-01",
+        "channel": "email",
+        "author_name": "Orla Venn",
+        "body": "My computer drops the network a couple of times a day. Everyone else seems fine.",
+        "created_at": "2026-09-23T09:32:00-07:00"
+      },
+      {
+        "message_id": "synthetic-006-message-02",
+        "channel": "private_message",
+        "author_name": "Priya Solen",
+        "body": "Found physical Ethernet connection loose at wall outlet. Reseated cable. Unable to reproduce issue during short observation.",
+        "created_at": "2026-09-23T10:26:00-07:00"
+      },
+      {
+        "message_id": "synthetic-006-message-03",
+        "channel": "email",
+        "author_name": "Priya Solen",
+        "body": "Following up to see whether the workstation has disconnected again since our visit.",
+        "created_at": "2026-09-25T11:05:00-07:00"
+      },
+      {
+        "message_id": "synthetic-006-message-04",
+        "channel": "private_message",
+        "author_name": "Priya Solen",
+        "body": "No response to follow-ups. Closing under inactive-request procedure. No user confirmation.",
+        "created_at": "2026-09-30T15:42:00-07:00"
+      }
+    ],
+    "time_entries": [
+      {
+        "time_entry_id": "synthetic-006-time-01",
+        "technician_name": "Priya Solen",
+        "notes": "Inspected Ethernet connection after relocation, reseated cable, checked DHCP lease, and ran a short continuous connectivity test. No packet loss was observed during the test window.",
+        "duration_seconds": 1290,
+        "logged_at": "2026-09-23T10:30:00-07:00"
+      },
+      {
+        "time_entry_id": "synthetic-006-time-02",
+        "technician_name": "Priya Solen",
+        "notes": "Follow-up review. No response. Closed.\n## Group 3 — Printer and Scanner Connectivity\nThis group includes an unreachable network printer, unreliable scanning, and an intermittently detected USB scanner.",
+        "duration_seconds": 315,
+        "logged_at": "2026-09-30T15:40:00-07:00"
+      }
+    ],
+    "inferred_products": [
+      "Windows 10",
+      "Ethernet",
+      "DHCP"
+    ]
+  },
+  {
+    "ticket_id": "synthetic-007",
+    "ticket_number": "SYN-1007",
+    "subject": "Network printer reachable by IP but print jobs remain queued",
+    "description": "Multiple employees cannot print to an office network printer. Jobs enter the Windows queue but remain pending. The printer responds to basic network tests and its built-in configuration page prints successfully.",
+    "status": "being_worked_on",
+    "priority": "medium",
+    "department_id": null,
+    "account_id": "account-007",
+    "account_name": "Briarstone Legal Services",
+    "category": "Printers, scanners, and copiers",
+    "tags": [],
+    "assigned_technician_name": "Dorian Hale",
+    "created_at": "2026-09-25T10:06:00-07:00",
+    "updated_at": "2026-09-26T14:18:00-07:00",
+    "resolved_at": null,
+    "resolution": null,
+    "original_url": "https://desk.example.invalid/agent/tickets/SYN-1007",
+    "conversations": [
+      {
+        "message_id": "synthetic-007-message-01",
+        "channel": "email",
+        "author_name": "Liora Dask",
+        "body": "The printer says ready, but nothing is coming out from our computers. The queue just keeps growing.",
+        "created_at": "2026-09-25T10:06:00-07:00"
+      },
+      {
+        "message_id": "synthetic-007-message-02",
+        "channel": "private_message",
+        "author_name": "Dorian Hale",
+        "body": "Printer responds to ICMP and its web interface loads. Device self-test works. Windows queue appears to be using a port configuration inconsistent with the current printer address.",
+        "created_at": "2026-09-25T11:37:00-07:00"
+      },
+      {
+        "message_id": "synthetic-007-message-03",
+        "channel": "email",
+        "author_name": "Liora Dask",
+        "body": "Two desks are printing again, but the front counter computer still has a document stuck.",
+        "created_at": "2026-09-26T14:18:00-07:00"
+      }
+    ],
+    "time_entries": [
+      {
+        "time_entry_id": "synthetic-007-time-01",
+        "technician_name": "Dorian Hale",
+        "notes": "- Verified printer responds on the LAN.\n- Printed configuration page from device controls.\n- Restarted print spooler on one workstation.\n- Compared configured printer ports.\n- Recreated the printer connection on a test workstation.\n- Successful test print from test workstation only.",
+        "duration_seconds": 2840,
+        "logged_at": "2026-09-25T11:50:00-07:00"
+      },
+      {
+        "time_entry_id": "synthetic-007-time-02",
+        "technician_name": "Dorian Hale",
+        "notes": "Updated affected printer connections on two additional workstations. Those users confirmed printing. Front counter computer retains one stuck queue entry and requires separate inspection before ticket closure.",
+        "duration_seconds": 1395,
+        "logged_at": "2026-09-26T14:02:00-07:00"
+      }
+    ],
+    "inferred_products": [
+      "Windows 11",
+      "Windows Print Spooler",
+      "TCP/IP printing"
+    ]
+  },
+  {
+    "ticket_id": "synthetic-008",
+    "ticket_number": "SYN-1008",
+    "subject": "Copier scan-to-email fails while normal printing works",
+    "description": "Office copier stopped sending scanned documents to email addresses. The device displays an authentication-related sending error. Copying and network printing continue to work normally. The issue began after the organization's email configuration was changed.",
+    "status": "closed",
+    "priority": "high",
+    "department_id": null,
+    "account_id": "account-008",
+    "account_name": "Meadowglass Properties",
+    "category": "Printers, scanners, and copiers",
+    "tags": [],
+    "assigned_technician_name": "Nolan Vey",
+    "created_at": "2026-09-28T08:20:00-07:00",
+    "updated_at": "2026-09-29T11:35:00-07:00",
+    "resolved_at": "2026-09-29T11:35:00-07:00",
+    "resolution": "Updated approved SMTP profile settings and confirmed delivery to two authorized test recipients.",
+    "original_url": "https://desk.example.invalid/agent/tickets/SYN-1008",
+    "conversations": [
+      {
+        "message_id": "synthetic-008-message-01",
+        "channel": "email",
+        "author_name": "Fenna Corl",
+        "body": "Scanning to email worked before the mailbox changes. Now it says the email could not be sent, but printing still works.",
+        "created_at": "2026-09-28T08:20:00-07:00"
+      },
+      {
+        "message_id": "synthetic-008-message-02",
+        "channel": "private_message",
+        "author_name": "Nolan Vey",
+        "body": "Device logs indicate SMTP authentication rejection. Need confirmed relay settings and administrative access from the approved mail administrator.",
+        "created_at": "2026-09-28T13:12:00-07:00"
+      },
+      {
+        "message_id": "synthetic-008-message-03",
+        "channel": "email",
+        "author_name": "Fenna Corl",
+        "body": "I received both test scans and was able to send another one myself. Thank you.",
+        "created_at": "2026-09-29T11:19:00-07:00"
+      }
+    ],
+    "time_entries": [
+      {
+        "time_entry_id": "synthetic-008-time-01",
+        "technician_name": "Nolan Vey",
+        "notes": "Checked copier network access, outbound SMTP connection, authentication errors, and sender profile. Initial settings appeared inconsistent with the organization's current mail configuration. Did not change authentication details pending administrator approval.",
+        "duration_seconds": 2085,
+        "logged_at": "2026-09-28T13:17:00-07:00"
+      },
+      {
+        "time_entry_id": "synthetic-008-time-02",
+        "technician_name": "Nolan Vey",
+        "notes": "Configured the approved mail relay profile using settings provided by the customer's administrator. Verified TLS negotiation and completed two test scans. User independently confirmed another successful delivery. No credentials were recorded in the ticket.",
+        "duration_seconds": 1710,
+        "logged_at": "2026-09-29T11:24:00-07:00"
+      }
+    ],
+    "inferred_products": [
+      "Multifunction copier",
+      "SMTP",
+      "TLS",
+      "email relay"
+    ]
+  },
+  {
+    "ticket_id": "synthetic-009",
+    "ticket_number": "SYN-1009",
+    "subject": "Check scanner disconnects when feeding a document",
+    "description": "A desktop check scanner appears in the vendor capture application but disconnects whenever a document is inserted. The software reports that the device is unavailable. The scanner was recently moved to another desk.",
+    "status": "closed",
+    "priority": "medium",
+    "department_id": null,
+    "account_id": "account-009",
+    "account_name": "Cedarwick Financial",
+    "category": "Printers, scanners, and copiers",
+    "tags": [],
+    "assigned_technician_name": "Elara Moss",
+    "created_at": "2026-09-30T12:10:00-07:00",
+    "updated_at": "2026-10-06T16:05:00-07:00",
+    "resolved_at": "2026-10-06T16:05:00-07:00",
+    "resolution": "Customer replaced scanner through its equipment provider and declined further troubleshooting. The original device failure was not isolated.",
+    "original_url": "https://desk.example.invalid/agent/tickets/SYN-1009",
+    "conversations": [
+      {
+        "message_id": "synthetic-009-message-01",
+        "channel": "email",
+        "author_name": "Joren Pell",
+        "body": "The scanner is detected until I try to scan a check. Then Windows makes the USB disconnect sound.",
+        "created_at": "2026-09-30T12:10:00-07:00"
+      },
+      {
+        "message_id": "synthetic-009-message-02",
+        "channel": "private_message",
+        "author_name": "Elara Moss",
+        "body": "Reinstalled scanner driver and moved device to another USB port. Still disconnects under load. Cable and device hardware remain possible factors.",
+        "created_at": "2026-10-01T09:42:00-07:00"
+      },
+      {
+        "message_id": "synthetic-009-message-03",
+        "channel": "email",
+        "author_name": "Joren Pell",
+        "body": "Our equipment provider sent a different scanner. We don't need additional work on the old one.",
+        "created_at": "2026-10-06T15:48:00-07:00"
+      }
+    ],
+    "time_entries": [
+      {
+        "time_entry_id": "synthetic-009-time-01",
+        "technician_name": "Elara Moss",
+        "notes": "Reviewed Device Manager, removed the scanner installation, and installed the vendor-provided driver package. Tested two USB ports and a direct connection without the desk hub. Device was visible while idle but disconnected during document feed. No successful scan completed.",
+        "duration_seconds": 3070,
+        "logged_at": "2026-10-01T09:50:00-07:00"
+      },
+      {
+        "time_entry_id": "synthetic-009-time-02",
+        "technician_name": "Elara Moss",
+        "notes": "Confirmed customer no longer requests diagnosis of original unit. Closed following replacement decision.\n## Group 4 — File and Cloud Access\nThese tickets involve user-visible file access problems, but the affected storage mechanisms differ: cloud synchronization, shared-folder permissions, and local cache behavior.",
+        "duration_seconds": 500,
+        "logged_at": "2026-10-06T16:00:00-07:00"
+      }
+    ],
+    "inferred_products": [
+      "USB scanner",
+      "Windows 11",
+      "USB drivers"
+    ]
+  },
+  {
+    "ticket_id": "synthetic-010",
+    "ticket_number": "SYN-1010",
+    "subject": "Cloud files appear on new computer but fail to open offline",
+    "description": "Following a workstation replacement, the employee can see familiar folders in File Explorer but some files cannot be opened without an internet connection. The employee believes the old computer contained full copies of all documents.",
+    "status": "awaiting_customer",
+    "priority": "medium",
+    "department_id": null,
+    "account_id": "account-010",
+    "account_name": "Willowcrest Studio",
+    "category": "File access, domains, and cloud services",
+    "tags": [],
+    "assigned_technician_name": "Priya Solen",
+    "created_at": "2026-10-01T10:32:00-07:00",
+    "updated_at": "2026-10-02T14:25:00-07:00",
+    "resolved_at": null,
+    "resolution": null,
+    "original_url": "https://desk.example.invalid/agent/tickets/SYN-1010",
+    "conversations": [
+      {
+        "message_id": "synthetic-010-message-01",
+        "channel": "email",
+        "author_name": "Mira Olan",
+        "body": "Everything looks like it transferred, but some documents have cloud icons and I can't open them when I'm away from Wi-Fi.",
+        "created_at": "2026-10-01T10:32:00-07:00"
+      },
+      {
+        "message_id": "synthetic-010-message-02",
+        "channel": "private_message",
+        "author_name": "Priya Solen",
+        "body": "Files On-Demand enabled. Several files are placeholders and not fully downloaded. Cloud storage indicates synchronization is still active.",
+        "created_at": "2026-10-01T12:18:00-07:00"
+      },
+      {
+        "message_id": "synthetic-010-message-03",
+        "channel": "email",
+        "author_name": "Priya Solen",
+        "body": "Please confirm which folders you need available offline. We can prioritize those without downloading every archived project.",
+        "created_at": "2026-10-02T14:25:00-07:00"
+      }
+    ],
+    "time_entries": [
+      {
+        "time_entry_id": "synthetic-010-time-01",
+        "technician_name": "Priya Solen",
+        "notes": "Checked OneDrive sign-in, sync activity, and folder availability indicators. Verified several online files opened while connected. Downloaded a small test folder and confirmed it could be accessed offline. Additional folders require customer selection because local storage space is limited.",
+        "duration_seconds": 2175,
+        "logged_at": "2026-10-01T12:25:00-07:00"
+      },
+      {
+        "time_entry_id": "synthetic-010-time-02",
+        "technician_name": "Priya Solen",
+        "notes": "Reviewed available disk capacity; requested customer list of offline folders. No bulk download initiated.",
+        "duration_seconds": 465,
+        "logged_at": "2026-10-02T14:18:00-07:00"
+      }
+    ],
+    "inferred_products": [
+      "OneDrive",
+      "Windows 11",
+      "Files On-Demand"
+    ]
+  },
+  {
+    "ticket_id": "synthetic-011",
+    "ticket_number": "SYN-1011",
+    "subject": "Shared project directory returns access denied",
+    "description": "An engineering employee can access the main departmental file share but receives an access-denied message when opening one project subfolder. Other folders on the same server work normally. The employee recently moved between internal teams.",
+    "status": "closed",
+    "priority": "high",
+    "department_id": null,
+    "account_id": "account-011",
+    "account_name": "Pebblehaven Engineering",
+    "category": "File access, domains, and cloud services",
+    "tags": [],
+    "assigned_technician_name": "Dorian Hale",
+    "created_at": "2026-10-03T08:47:00-07:00",
+    "updated_at": "2026-10-05T12:50:00-07:00",
+    "resolved_at": "2026-10-05T12:50:00-07:00",
+    "resolution": "Approved folder-group membership was restored. Customer confirmed access to the required project directory.",
+    "original_url": "https://desk.example.invalid/agent/tickets/SYN-1011",
+    "conversations": [
+      {
+        "message_id": "synthetic-011-message-01",
+        "channel": "email",
+        "author_name": "Vesta Ren",
+        "body": "I can open the engineering drive, but the project archive folder says I don't have permission. I need the drawings for today's review.",
+        "created_at": "2026-10-03T08:47:00-07:00"
+      },
+      {
+        "message_id": "synthetic-011-message-02",
+        "channel": "private_message",
+        "author_name": "Dorian Hale",
+        "body": "Access denied only at restricted subfolder. Compared group membership with another authorized project user. Awaiting confirmation from department manager.",
+        "created_at": "2026-10-03T10:08:00-07:00"
+      },
+      {
+        "message_id": "synthetic-011-message-03",
+        "channel": "email",
+        "author_name": "Vesta Ren",
+        "body": "The project folder is opening again. I checked several files and they're available.",
+        "created_at": "2026-10-05T12:34:00-07:00"
+      }
+    ],
+    "time_entries": [
+      {
+        "time_entry_id": "synthetic-011-time-01",
+        "technician_name": "Dorian Hale",
+        "notes": "- Verified mapped drive connectivity.\n- Confirmed network share reachable.\n- Tested permissions against the project subfolder.\n- Compared effective access and security group membership.\n- Requested approval before modifying membership.",
+        "duration_seconds": 1910,
+        "logged_at": "2026-10-03T10:15:00-07:00"
+      },
+      {
+        "time_entry_id": "synthetic-011-time-02",
+        "technician_name": "Dorian Hale",
+        "notes": "Received department approval, restored authorized group membership, and had user establish a fresh file-server session. User confirmed access to project files. No changes made to other folder permissions.",
+        "duration_seconds": 1120,
+        "logged_at": "2026-10-05T12:42:00-07:00"
+      }
+    ],
+    "inferred_products": [
+      "Windows Server",
+      "SMB",
+      "Active Directory",
+      "NTFS permissions"
+    ]
+  },
+  {
+    "ticket_id": "synthetic-012",
+    "ticket_number": "SYN-1012",
+    "subject": "Migrated workstation shows old file versions in business application",
+    "description": "After migrating to a replacement workstation, a project application opens outdated versions of documents stored on a shared drive. Opening the same documents directly through File Explorer shows more recent versions. The problem seems limited to the application.",
+    "status": "on_hold",
+    "priority": "medium",
+    "department_id": null,
+    "account_id": "account-012",
+    "account_name": "Hollowmere Creative",
+    "category": "Workstations and business applications",
+    "tags": [],
+    "assigned_technician_name": "Elara Moss",
+    "created_at": "2026-10-05T09:18:00-07:00",
+    "updated_at": "2026-10-07T15:14:00-07:00",
+    "resolved_at": null,
+    "resolution": null,
+    "original_url": "https://desk.example.invalid/agent/tickets/SYN-1012",
+    "conversations": [
+      {
+        "message_id": "synthetic-012-message-01",
+        "channel": "email",
+        "author_name": "Alden Rusk",
+        "body": "The shared files are current, but the design program keeps showing last week's versions. It only started on the new computer.",
+        "created_at": "2026-10-05T09:18:00-07:00"
+      },
+      {
+        "message_id": "synthetic-012-message-02",
+        "channel": "private_message",
+        "author_name": "Elara Moss",
+        "body": "Compared file modified dates in the share and application view. The application references a local working directory. Need vendor guidance before clearing cached project data.",
+        "created_at": "2026-10-05T11:32:00-07:00"
+      },
+      {
+        "message_id": "synthetic-012-message-03",
+        "channel": "private_message",
+        "author_name": "Elara Moss",
+        "body": "Vendor requested sample project and application diagnostics. Customer reviewing whether project files may be provided. Placed on hold.",
+        "created_at": "2026-10-07T15:14:00-07:00"
+      }
+    ],
+    "time_entries": [
+      {
+        "time_entry_id": "synthetic-012-time-01",
+        "technician_name": "Elara Moss",
+        "notes": "Validated that the current file versions were accessible from the network share. Reviewed mapped paths and application recent-file references. Found the application using a local working folder for some recently opened documents. Did not remove the cache because it may contain unsynchronized edits.",
+        "duration_seconds": 2675,
+        "logged_at": "2026-10-05T11:40:00-07:00"
+      },
+      {
+        "time_entry_id": "synthetic-012-time-02",
+        "technician_name": "Elara Moss",
+        "notes": "Opened vendor support request, gathered diagnostic version information, and requested authorization for sharing a sanitized project sample.\n## Group 5 — Network-Connected Devices\nThese three tickets concern equipment connected through the office network, including devices using Power over Ethernet (PoE).",
+        "duration_seconds": 1145,
+        "logged_at": "2026-10-07T15:08:00-07:00"
+      }
+    ],
+    "inferred_products": [
+      "Windows 11",
+      "SMB",
+      "local application cache"
+    ]
+  },
+  {
+    "ticket_id": "synthetic-013",
+    "ticket_number": "SYN-1013",
+    "subject": "Security camera stops appearing after switch replacement",
+    "description": "A warehouse security camera disappeared from the recording system after the facility replaced a network switch. Other cameras continue streaming. The affected device is installed above a loading entrance and requires a ladder for physical inspection.",
+    "status": "scheduled",
+    "priority": "high",
+    "department_id": null,
+    "account_id": "account-013",
+    "account_name": "Mossbrook Storage",
+    "category": "Camera or network-connected equipment",
+    "tags": [],
+    "assigned_technician_name": "Dorian Hale",
+    "created_at": "2026-10-06T08:34:00-07:00",
+    "updated_at": "2026-10-07T13:26:00-07:00",
+    "resolved_at": null,
+    "resolution": null,
+    "original_url": "https://desk.example.invalid/agent/tickets/SYN-1013",
+    "conversations": [
+      {
+        "message_id": "synthetic-013-message-01",
+        "channel": "email",
+        "author_name": "Rowan Kess",
+        "body": "The loading entrance camera went offline after the new switch was installed. The other cameras are still working.",
+        "created_at": "2026-10-06T08:34:00-07:00"
+      },
+      {
+        "message_id": "synthetic-013-message-02",
+        "channel": "private_message",
+        "author_name": "Dorian Hale",
+        "body": "No active link detected on the expected switch port. PoE budget and cable path need physical verification. Camera location requires coordinated access.",
+        "created_at": "2026-10-06T10:02:00-07:00"
+      },
+      {
+        "message_id": "synthetic-013-message-03",
+        "channel": "email",
+        "author_name": "Dorian Hale",
+        "body": "An onsite visit has been scheduled with the facilities contact. We will check power delivery, the cable connection, and camera network discovery.",
+        "created_at": "2026-10-07T13:26:00-07:00"
+      }
+    ],
+    "time_entries": [
+      {
+        "time_entry_id": "synthetic-013-time-01",
+        "technician_name": "Dorian Hale",
+        "notes": "Reviewed switch interface status and camera inventory. The expected port did not show an active link. Verified other camera feeds remained operational. Could not confirm whether the camera is receiving power.",
+        "duration_seconds": 2230,
+        "logged_at": "2026-10-06T10:15:00-07:00"
+      },
+      {
+        "time_entry_id": "synthetic-013-time-02",
+        "technician_name": "Dorian Hale",
+        "notes": "Coordinated site access and ladder availability. Scheduled inspection with facilities representative.",
+        "duration_seconds": 860,
+        "logged_at": "2026-10-07T13:16:00-07:00"
+      }
+    ],
+    "inferred_products": [
+      "IP camera",
+      "PoE",
+      "managed Ethernet switch",
+      "NVR"
+    ]
+  },
+  {
+    "ticket_id": "synthetic-014",
+    "ticket_number": "SYN-1014",
+    "subject": "Desk phone repeatedly reboots after office network changes",
+    "description": "A front-desk VoIP phone powers on, registers intermittently, and then restarts without warning. The problem appeared after the office network equipment was reorganized. Other phones connected to a different switch continue functioning.",
+    "status": "escalated",
+    "priority": "high",
+    "department_id": null,
+    "account_id": "account-014",
+    "account_name": "Fernhaven Insurance",
+    "category": "Business phones and VoIP",
+    "tags": [],
+    "assigned_technician_name": "Nolan Vey",
+    "created_at": "2026-10-08T09:44:00-07:00",
+    "updated_at": "2026-10-09T12:35:00-07:00",
+    "resolved_at": null,
+    "resolution": null,
+    "original_url": "https://desk.example.invalid/agent/tickets/SYN-1014",
+    "conversations": [
+      {
+        "message_id": "synthetic-014-message-01",
+        "channel": "email",
+        "author_name": "Danae Holt",
+        "body": "Reception's phone keeps restarting. It comes up for a few minutes and then shuts off again.",
+        "created_at": "2026-10-08T09:44:00-07:00"
+      },
+      {
+        "message_id": "synthetic-014-message-02",
+        "channel": "private_message",
+        "author_name": "Nolan Vey",
+        "body": "Switch reports a PoE power event on the affected interface. Phone also intermittently fails registration. Power and voice VLAN need separate testing.",
+        "created_at": "2026-10-08T11:18:00-07:00"
+      },
+      {
+        "message_id": "synthetic-014-message-03",
+        "channel": "private_message",
+        "author_name": "Nolan Vey",
+        "body": "Escalated to network engineer and voice provider. Awaiting review of switch behavior and device registration logs.",
+        "created_at": "2026-10-09T12:35:00-07:00"
+      }
+    ],
+    "time_entries": [
+      {
+        "time_entry_id": "synthetic-014-time-01",
+        "technician_name": "Nolan Vey",
+        "notes": "Observed a phone restart, checked switch PoE status, and moved the handset to another designated voice port for a short test. The phone remained powered during observation but registration was delayed. Restored the agreed production connection before leaving. Evidence does not isolate a single failure.",
+        "duration_seconds": 2885,
+        "logged_at": "2026-10-08T11:26:00-07:00"
+      },
+      {
+        "time_entry_id": "synthetic-014-time-02",
+        "technician_name": "Nolan Vey",
+        "notes": "- Reviewed switch event history.\n- Collected device restart times.\n- Submitted VoIP provider case.\n- Escalated switch configuration review.\n- No sustained stability confirmation.",
+        "duration_seconds": 1350,
+        "logged_at": "2026-10-09T12:28:00-07:00"
+      }
+    ],
+    "inferred_products": [
+      "VoIP desk phone",
+      "PoE switch",
+      "VLAN",
+      "SIP"
+    ]
+  },
+  {
+    "ticket_id": "synthetic-015",
+    "ticket_number": "SYN-1015",
+    "subject": "Warehouse phone has network link but cannot register with provider",
+    "description": "A replacement warehouse handset displays a network connection but does not receive calls. The phone shows an unregistered account. The original handset had failed and was exchanged by the telephone provider.",
+    "status": "closed",
+    "priority": "medium",
+    "department_id": null,
+    "account_id": "account-015",
+    "account_name": "Brookvale Distribution",
+    "category": "Business phones and VoIP",
+    "tags": [],
+    "assigned_technician_name": "Priya Solen",
+    "created_at": "2026-10-09T13:22:00-07:00",
+    "updated_at": "2026-10-12T10:42:00-07:00",
+    "resolved_at": "2026-10-12T10:42:00-07:00",
+    "resolution": "Phone registration restored after provider corrected its provisioning assignment. User confirmed inbound and outbound calls.",
+    "original_url": "https://desk.example.invalid/agent/tickets/SYN-1015",
+    "conversations": [
+      {
+        "message_id": "synthetic-015-message-01",
+        "channel": "email",
+        "author_name": "Renly Fane",
+        "body": "The new phone has a connection, but it can't make or receive calls. It says the account isn't registered.",
+        "created_at": "2026-10-09T13:22:00-07:00"
+      },
+      {
+        "message_id": "synthetic-015-message-02",
+        "channel": "private_message",
+        "author_name": "Priya Solen",
+        "body": "Device has valid network configuration and can reach the provider service. Provider portal still associates the assigned extension with the previous handset.",
+        "created_at": "2026-10-09T15:09:00-07:00"
+      },
+      {
+        "message_id": "synthetic-015-message-03",
+        "channel": "email",
+        "author_name": "Renly Fane",
+        "body": "We tested the warehouse phone this morning and calls are working both ways.",
+        "created_at": "2026-10-12T10:28:00-07:00"
+      }
+    ],
+    "time_entries": [
+      {
+        "time_entry_id": "synthetic-015-time-01",
+        "technician_name": "Priya Solen",
+        "notes": "Checked DHCP assignment, switch port profile, and voice network reachability. Phone obtained network configuration but did not complete SIP registration. Contacted voice provider for provisioning review.",
+        "duration_seconds": 1790,
+        "logged_at": "2026-10-09T15:15:00-07:00"
+      },
+      {
+        "time_entry_id": "synthetic-015-time-02",
+        "technician_name": "Priya Solen",
+        "notes": "Provider confirmed replacement device assignment had been updated. Confirmed registration and conducted test calls with warehouse staff.\n## Misleading Matches — Tickets 16–20\nThese five tickets intentionally overlap with the vocabulary, symptoms, or environments of the related-ticket groups. However, the actual technical issue differs enough that a retrieval system should not automatically classify them as equivalent troubleshooting cases.",
+        "duration_seconds": 990,
+        "logged_at": "2026-10-12T10:35:00-07:00"
+      }
+    ],
+    "inferred_products": [
+      "VoIP phone",
+      "SIP provisioning",
+      "DHCP",
+      "VLAN"
+    ]
+  },
+  {
+    "ticket_id": "synthetic-016",
+    "ticket_number": "SYN-1016",
+    "subject": "Certificate warning prevents access to vendor web portal",
+    "description": "Staff cannot sign into a third-party financial portal because browsers display a certificate trust warning before the login page loads. Employees describe the issue as an authentication failure. Other business websites remain accessible.",
+    "status": "escalated",
+    "priority": "high",
+    "department_id": null,
+    "account_id": "account-016",
+    "account_name": "Ashenbrook Lending",
+    "category": "Identity and access",
+    "tags": [],
+    "assigned_technician_name": "Dorian Hale",
+    "created_at": "2026-10-12T08:35:00-07:00",
+    "updated_at": "2026-10-13T14:05:00-07:00",
+    "resolved_at": null,
+    "resolution": null,
+    "original_url": "https://desk.example.invalid/agent/tickets/SYN-1016",
+    "conversations": [
+      {
+        "message_id": "synthetic-016-message-01",
+        "channel": "email",
+        "author_name": "Elwen Marr",
+        "body": "Nobody can log into the vendor system. It gives us a security certificate message before we get to the username screen.",
+        "created_at": "2026-10-12T08:35:00-07:00"
+      },
+      {
+        "message_id": "synthetic-016-message-02",
+        "channel": "private_message",
+        "author_name": "Dorian Hale",
+        "body": "Authentication has not been attempted. Browser is rejecting the server certificate chain. Similar warning occurs across two managed workstations.",
+        "created_at": "2026-10-12T10:02:00-07:00"
+      },
+      {
+        "message_id": "synthetic-016-message-03",
+        "channel": "email",
+        "author_name": "Dorian Hale",
+        "body": "We have referred the certificate-chain findings to the vendor and are waiting for their confirmation. Please do not bypass the browser warning.",
+        "created_at": "2026-10-13T14:05:00-07:00"
+      }
+    ],
+    "time_entries": [
+      {
+        "time_entry_id": "synthetic-016-time-01",
+        "technician_name": "Dorian Hale",
+        "notes": "Checked system time, browser warning details, certificate issuer information, and trust-chain validation. Confirmed that the error occurs prior to user authentication. No changes made to Microsoft 365 credentials, MFA, or local trusted certificates.",
+        "duration_seconds": 2365,
+        "logged_at": "2026-10-12T10:10:00-07:00"
+      },
+      {
+        "time_entry_id": "synthetic-016-time-02",
+        "technician_name": "Dorian Hale",
+        "notes": "Submitted sanitized certificate error details to vendor support. Awaiting vendor response.\nMisleading similarity: Shares sign-in, access, authentication, and credentials language with Group 1, but the failure is TLS certificate validation rather than Microsoft 365 identity management.",
+        "duration_seconds": 820,
+        "logged_at": "2026-10-13T13:58:00-07:00"
+      }
+    ],
+    "inferred_products": [
+      "Windows 11",
+      "HTTPS",
+      "TLS",
+      "digital certificates"
+    ]
+  },
+  {
+    "ticket_id": "synthetic-017",
+    "ticket_number": "SYN-1017",
+    "subject": "Outlook freezes while opening a large mailbox folder",
+    "description": "An employee reports that Outlook becomes unresponsive and appears to stop downloading email whenever a large archived folder is opened. The user initially suspects unstable internet connectivity because a progress message remains visible.",
+    "status": "being_worked_on",
+    "priority": "medium",
+    "department_id": null,
+    "account_id": "account-017",
+    "account_name": "Bluewillow Partners",
+    "category": "Email and Outlook",
+    "tags": [],
+    "assigned_technician_name": "Elara Moss",
+    "created_at": "2026-10-13T09:16:00-07:00",
+    "updated_at": "2026-10-14T15:25:00-07:00",
+    "resolved_at": null,
+    "resolution": null,
+    "original_url": "https://desk.example.invalid/agent/tickets/SYN-1017",
+    "conversations": [
+      {
+        "message_id": "synthetic-017-message-01",
+        "channel": "email",
+        "author_name": "Varen Pike",
+        "body": "Outlook keeps freezing while downloading emails. It looks like the connection stops, but websites work fine.",
+        "created_at": "2026-10-13T09:16:00-07:00"
+      },
+      {
+        "message_id": "synthetic-017-message-02",
+        "channel": "private_message",
+        "author_name": "Elara Moss",
+        "body": "Mailbox content available through Outlook on the web. Desktop freeze occurs while expanding a large local folder. No observed network link loss.",
+        "created_at": "2026-10-13T11:30:00-07:00"
+      },
+      {
+        "message_id": "synthetic-017-message-03",
+        "channel": "email",
+        "author_name": "Varen Pike",
+        "body": "The smaller folders are opening now. The archive still makes Outlook stop responding.",
+        "created_at": "2026-10-14T15:25:00-07:00"
+      }
+    ],
+    "time_entries": [
+      {
+        "time_entry_id": "synthetic-017-time-01",
+        "technician_name": "Elara Moss",
+        "notes": "Confirmed mail access through the browser and verified basic send/receive functionality. Launched Outlook in safe mode and reviewed add-ins. Behavior persisted when expanding the archived folder. Began controlled profile and local-data-file investigation without deleting mailbox contents.",
+        "duration_seconds": 2550,
+        "logged_at": "2026-10-13T11:45:00-07:00"
+      },
+      {
+        "time_entry_id": "synthetic-017-time-02",
+        "technician_name": "Elara Moss",
+        "notes": "Adjusted local synchronization scope for testing and observed improved responsiveness in smaller folders. Large archive remains problematic. Additional testing required before rebuilding local data.\nMisleading similarity: References a disappearing connection and repeated freezing like Group 2, but the available evidence points toward Outlook's local mailbox handling rather than intermittent network connectivity.",
+        "duration_seconds": 1635,
+        "logged_at": "2026-10-14T15:12:00-07:00"
+      }
+    ],
+    "inferred_products": [
+      "Microsoft Outlook",
+      "Exchange Online",
+      "Windows 11"
+    ]
+  },
+  {
+    "ticket_id": "synthetic-018",
+    "ticket_number": "SYN-1018",
+    "subject": "Website intermittently redirects to an unexpected landing page",
+    "description": "A business website occasionally displays a generic landing page instead of the company's intended website. The customer believes the office network is dropping because refreshing sometimes displays the correct content. Staff have observed the same behavior from home.",
+    "status": "closed",
+    "priority": "medium",
+    "department_id": null,
+    "account_id": "account-018",
+    "account_name": "Driftwood Vale Realty",
+    "category": "Networking and connectivity",
+    "tags": [],
+    "assigned_technician_name": "Nolan Vey",
+    "created_at": "2026-10-14T08:52:00-07:00",
+    "updated_at": "2026-10-16T13:40:00-07:00",
+    "resolved_at": "2026-10-16T13:40:00-07:00",
+    "resolution": "Customer elected to continue troubleshooting directly with the website provider. MSP investigation discontinued without confirmation of a permanent correction.",
+    "original_url": "https://desk.example.invalid/agent/tickets/SYN-1018",
+    "conversations": [
+      {
+        "message_id": "synthetic-018-message-01",
+        "channel": "email",
+        "author_name": "Soren Vale",
+        "body": "Our website works one minute and goes to a random setup page the next. Is something wrong with our internet connection?",
+        "created_at": "2026-10-14T08:52:00-07:00"
+      },
+      {
+        "message_id": "synthetic-018-message-02",
+        "channel": "private_message",
+        "author_name": "Nolan Vey",
+        "body": "Internal connectivity tests stable. Public DNS records appear inconsistent with the hosting provider's current configuration instructions. Hosting origin needs verification.",
+        "created_at": "2026-10-14T10:26:00-07:00"
+      },
+      {
+        "message_id": "synthetic-018-message-03",
+        "channel": "email",
+        "author_name": "Soren Vale",
+        "body": "The website company is going to handle the domain settings with us. You can close your request for now.",
+        "created_at": "2026-10-16T13:18:00-07:00"
+      }
+    ],
+    "time_entries": [
+      {
+        "time_entry_id": "synthetic-018-time-01",
+        "technician_name": "Nolan Vey",
+        "notes": "Reviewed publicly returned DNS records and compared responses from independent resolvers. Confirmed that the behavior was not limited to the office connection. Examined the domain's authoritative DNS service and requested the hosting provider's expected records. Avoided making DNS changes while destination settings remained unverified.",
+        "duration_seconds": 2775,
+        "logged_at": "2026-10-14T10:40:00-07:00"
+      },
+      {
+        "time_entry_id": "synthetic-018-time-02",
+        "technician_name": "Nolan Vey",
+        "notes": "Customer requested closure and vendor-led resolution. Provided troubleshooting observations. No domain records modified.\nMisleading similarity: Shares intermittent, connection, network, and works after refreshing with Group 2. This is a public DNS/hosting investigation, not an unstable workstation network adapter.",
+        "duration_seconds": 510,
+        "logged_at": "2026-10-16T13:35:00-07:00"
+      }
+    ],
+    "inferred_products": [
+      "DNS",
+      "Cloudflare",
+      "HTTPS",
+      "web hosting"
+    ]
+  },
+  {
+    "ticket_id": "synthetic-019",
+    "ticket_number": "SYN-1019",
+    "subject": "Files appear missing because local storage is nearly full",
+    "description": "An employee says recent files have disappeared from the usual folder. The employee suspects cloud synchronization is deleting files. Windows also displays a low-storage warning. The workstation contains several large local archives.",
+    "status": "closed",
+    "priority": "low",
+    "department_id": null,
+    "account_id": "account-019",
+    "account_name": "Copperleaf Architecture",
+    "category": "Workstations and business applications",
+    "tags": [],
+    "assigned_technician_name": "Priya Solen",
+    "created_at": "2026-10-15T11:05:00-07:00",
+    "updated_at": "2026-10-16T09:50:00-07:00",
+    "resolved_at": "2026-10-16T09:50:00-07:00",
+    "resolution": "Customer confirmed that documents were located in a local archive. Additional storage cleanup declined.",
+    "original_url": "https://desk.example.invalid/agent/tickets/SYN-1019",
+    "conversations": [
+      {
+        "message_id": "synthetic-019-message-01",
+        "channel": "email",
+        "author_name": "Isen Thorne",
+        "body": "Some project files seem missing and the computer keeps saying the drive is full. Could the cloud have moved them?",
+        "created_at": "2026-10-15T11:05:00-07:00"
+      },
+      {
+        "message_id": "synthetic-019-message-02",
+        "channel": "private_message",
+        "author_name": "Priya Solen",
+        "body": "Files found in a separately named local archive folder. Folder location does not show evidence of an active cloud sync client. Low storage is a separate concern.",
+        "created_at": "2026-10-15T12:20:00-07:00"
+      },
+      {
+        "message_id": "synthetic-019-message-03",
+        "channel": "email",
+        "author_name": "Isen Thorne",
+        "body": "Those are the files I was looking for. I'll handle the cleanup later.",
+        "created_at": "2026-10-16T09:34:00-07:00"
+      }
+    ],
+    "time_entries": [
+      {
+        "time_entry_id": "synthetic-019-time-01",
+        "technician_name": "Priya Solen",
+        "notes": "Checked known file locations and disk usage. Located requested documents in a local project archive. Verified file contents with the user. Recommended review of large temporary and archived files before any deletion.",
+        "duration_seconds": 1460,
+        "logged_at": "2026-10-15T12:25:00-07:00"
+      },
+      {
+        "time_entry_id": "synthetic-019-time-02",
+        "technician_name": "Priya Solen",
+        "notes": "User declined additional storage maintenance. Closed.\nMisleading similarity: Contains missing files, cloud, folders, and sync like Group 4, but this ticket concerns local file organization and disk capacity, not cloud availability or network permissions.",
+        "duration_seconds": 370,
+        "logged_at": "2026-10-16T09:45:00-07:00"
+      }
+    ],
+    "inferred_products": [
+      "Windows 11",
+      "File Explorer",
+      "NTFS"
+    ]
+  },
+  {
+    "ticket_id": "synthetic-020",
+    "ticket_number": "SYN-1020",
+    "subject": "Repeated sign-in alerts generated during a security test",
+    "description": "Several employees report emails warning of repeated sign-in attempts and asking them to verify their accounts. Staff believe the authentication system is malfunctioning. One employee reports that a verification page opened after clicking a message link.",
+    "status": "closed",
+    "priority": "medium",
+    "department_id": null,
+    "account_id": "account-020",
+    "account_name": "Pineglass Manufacturing",
+    "category": "Security and backups",
+    "tags": [],
+    "assigned_technician_name": "Elara Moss",
+    "created_at": "2026-10-16T09:22:00-07:00",
+    "updated_at": "2026-10-16T15:10:00-07:00",
+    "resolved_at": "2026-10-16T15:10:00-07:00",
+    "resolution": "Security coordinator confirmed that the messages were part of an authorized employee-awareness exercise.",
+    "original_url": "https://desk.example.invalid/agent/tickets/SYN-1020",
+    "conversations": [
+      {
+        "message_id": "synthetic-020-message-01",
+        "channel": "email",
+        "author_name": "Talia Renn",
+        "body": "We are all getting messages saying our accounts need verification. Is there a problem with Microsoft sign-ins today?",
+        "created_at": "2026-10-16T09:22:00-07:00"
+      },
+      {
+        "message_id": "synthetic-020-message-02",
+        "channel": "private_message",
+        "author_name": "Elara Moss",
+        "body": "Message samples have characteristics of an awareness campaign. Need confirmation from authorized security coordinator before classifying.",
+        "created_at": "2026-10-16T10:08:00-07:00"
+      },
+      {
+        "message_id": "synthetic-020-message-03",
+        "channel": "private_message",
+        "author_name": "Elara Moss",
+        "body": "Security coordinator verified the campaign identifier and confirmed the messages were part of an approved simulation. No user credentials were collected in this ticket.",
+        "created_at": "2026-10-16T14:36:00-07:00"
+      }
+    ],
+    "time_entries": [
+      {
+        "time_entry_id": "synthetic-020-time-01",
+        "technician_name": "Elara Moss",
+        "notes": "Reviewed sanitized message headers, security reporting records, and affected-user descriptions. Asked employees not to interact further with the messages until their origin could be confirmed. No account changes made.",
+        "duration_seconds": 1750,
+        "logged_at": "2026-10-16T10:14:00-07:00"
+      },
+      {
+        "time_entry_id": "synthetic-020-time-02",
+        "technician_name": "Elara Moss",
+        "notes": "Obtained confirmation from security coordinator and documented the campaign identification. Communicated verified campaign status to the office contact.\nMisleading similarity: Uses Microsoft, sign-in, verification, and account access like Group 1, but the actual request is about identifying a simulated security notification rather than repairing authentication.\n## Standalone Tickets — Tickets 21–25\nThese five cases provide distinct problems without strong historical matches elsewhere in the dataset.",
+        "duration_seconds": 1055,
+        "logged_at": "2026-10-16T14:45:00-07:00"
+      }
+    ],
+    "inferred_products": [
+      "Microsoft 365",
+      "security awareness platform"
+    ]
+  },
+  {
+    "ticket_id": "synthetic-021",
+    "ticket_number": "SYN-1021",
+    "subject": "Outlook calendar invitation displays incorrect meeting time",
+    "description": "A meeting invitation displays one hour later than expected on an employee's computer. The same invitation appears at the expected time on another employee's calendar. The affected user recently traveled between time zones.",
+    "status": "closed",
+    "priority": "low",
+    "department_id": null,
+    "account_id": "account-021",
+    "account_name": "Rainford Events",
+    "category": "Email and Outlook",
+    "tags": [],
+    "assigned_technician_name": "Nolan Vey",
+    "created_at": "2026-10-19T08:18:00-07:00",
+    "updated_at": "2026-10-19T14:52:00-07:00",
+    "resolved_at": "2026-10-19T14:52:00-07:00",
+    "resolution": "Calendar time zone settings corrected. User confirmed the meeting displayed at the expected local time.",
+    "original_url": "https://desk.example.invalid/agent/tickets/SYN-1021",
+    "conversations": [
+      {
+        "message_id": "synthetic-021-message-01",
+        "channel": "email",
+        "author_name": "Kellan Rove",
+        "body": "My meeting invitations are showing the wrong time. Everyone else has the meeting at 9, but mine shows 10.",
+        "created_at": "2026-10-19T08:18:00-07:00"
+      },
+      {
+        "message_id": "synthetic-021-message-02",
+        "channel": "private_message",
+        "author_name": "Nolan Vey",
+        "body": "Calendar display time zone differs from user's current working location. Invitation data itself appears consistent.",
+        "created_at": "2026-10-19T10:35:00-07:00"
+      },
+      {
+        "message_id": "synthetic-021-message-03",
+        "channel": "email",
+        "author_name": "Kellan Rove",
+        "body": "The meeting now shows the right time on my computer and phone.",
+        "created_at": "2026-10-19T14:37:00-07:00"
+      }
+    ],
+    "time_entries": [
+      {
+        "time_entry_id": "synthetic-021-time-01",
+        "technician_name": "Nolan Vey",
+        "notes": "Reviewed event time-zone information, Outlook calendar preferences, and operating-system time settings. Updated the affected calendar display setting and requested comparison across devices.",
+        "duration_seconds": 1365,
+        "logged_at": "2026-10-19T10:42:00-07:00"
+      },
+      {
+        "time_entry_id": "synthetic-021-time-02",
+        "technician_name": "Nolan Vey",
+        "notes": "User confirmed correct display. Closed.",
+        "duration_seconds": 330,
+        "logged_at": "2026-10-19T14:48:00-07:00"
+      }
+    ],
+    "inferred_products": [
+      "Outlook",
+      "Exchange Online",
+      "Microsoft 365"
+    ]
+  },
+  {
+    "ticket_id": "synthetic-022",
+    "ticket_number": "SYN-1022",
+    "subject": "Outgoing messages rejected due to attachment size",
+    "description": "An employee can send normal emails but receives a delivery failure when attaching a large presentation package to an external recipient. The employee reports that the outgoing message appears briefly in Sent Items before a nondelivery notification arrives.",
+    "status": "awaiting_customer",
+    "priority": "medium",
+    "department_id": null,
+    "account_id": "account-022",
+    "account_name": "Elmharbor Research",
+    "category": "Email and Outlook",
+    "tags": [],
+    "assigned_technician_name": "Priya Solen",
+    "created_at": "2026-10-19T13:40:00-07:00",
+    "updated_at": "2026-10-20T09:18:00-07:00",
+    "resolved_at": null,
+    "resolution": null,
+    "original_url": "https://desk.example.invalid/agent/tickets/SYN-1022",
+    "conversations": [
+      {
+        "message_id": "synthetic-022-message-01",
+        "channel": "email",
+        "author_name": "Belen Ord",
+        "body": "My emails are going through except the one with our presentation files. The recipient says nothing arrived.",
+        "created_at": "2026-10-19T13:40:00-07:00"
+      },
+      {
+        "message_id": "synthetic-022-message-02",
+        "channel": "private_message",
+        "author_name": "Priya Solen",
+        "body": "Nondelivery report references message size limit. Need to determine whether the limit is imposed by sending or receiving environment.",
+        "created_at": "2026-10-19T15:05:00-07:00"
+      },
+      {
+        "message_id": "synthetic-022-message-03",
+        "channel": "email",
+        "author_name": "Priya Solen",
+        "body": "Please confirm whether an approved shared-file link would be acceptable to the recipient. This may avoid attachment-size restrictions.",
+        "created_at": "2026-10-20T09:18:00-07:00"
+      }
+    ],
+    "time_entries": [
+      {
+        "time_entry_id": "synthetic-022-time-01",
+        "technician_name": "Priya Solen",
+        "notes": "Reviewed nondelivery report and message size, checked outbound transport settings, and verified that smaller messages delivered successfully. Recommended a secure approved file-sharing alternative rather than increasing transport limits without review.",
+        "duration_seconds": 1660,
+        "logged_at": "2026-10-19T15:15:00-07:00"
+      },
+      {
+        "time_entry_id": "synthetic-022-time-02",
+        "technician_name": "Priya Solen",
+        "notes": "Requested customer decision on transfer method. Awaiting confirmation.",
+        "duration_seconds": 485,
+        "logged_at": "2026-10-20T09:12:00-07:00"
+      }
+    ],
+    "inferred_products": [
+      "Exchange Online",
+      "Outlook",
+      "email transport limits"
+    ]
+  },
+  {
+    "ticket_id": "synthetic-023",
+    "ticket_number": "SYN-1023",
+    "subject": "Automatic email signature missing from replies",
+    "description": "Employee reports that an email signature appears when composing new messages but not when replying or forwarding. The signature was copied from an older workstation during setup.",
+    "status": "closed",
+    "priority": "low",
+    "department_id": null,
+    "account_id": "account-023",
+    "account_name": "Orchard Vale Media",
+    "category": "Email and Outlook",
+    "tags": [],
+    "assigned_technician_name": "Elara Moss",
+    "created_at": "2026-10-20T10:14:00-07:00",
+    "updated_at": "2026-10-22T16:10:00-07:00",
+    "resolved_at": "2026-10-22T16:10:00-07:00",
+    "resolution": "Closed after repeated scheduling requests went unanswered. Signature behavior was not verified after the attempted configuration change.",
+    "original_url": "https://desk.example.invalid/agent/tickets/SYN-1023",
+    "conversations": [
+      {
+        "message_id": "synthetic-023-message-01",
+        "channel": "email",
+        "author_name": "Oriel West",
+        "body": "My signature shows on new emails but disappears when I reply. It worked on my last computer.",
+        "created_at": "2026-10-20T10:14:00-07:00"
+      },
+      {
+        "message_id": "synthetic-023-message-02",
+        "channel": "private_message",
+        "author_name": "Elara Moss",
+        "body": "Updated default reply/forward signature selection. User disconnected before test could be completed.",
+        "created_at": "2026-10-20T11:36:00-07:00"
+      },
+      {
+        "message_id": "synthetic-023-message-03",
+        "channel": "email",
+        "author_name": "Elara Moss",
+        "body": "Could you send a test reply and confirm whether your signature is included?",
+        "created_at": "2026-10-21T09:40:00-07:00"
+      },
+      {
+        "message_id": "synthetic-023-message-04",
+        "channel": "private_message",
+        "author_name": "Elara Moss",
+        "body": "Follow-up attempts unanswered. Closing inactive request; result unverified.",
+        "created_at": "2026-10-22T16:10:00-07:00"
+      }
+    ],
+    "time_entries": [
+      {
+        "time_entry_id": "synthetic-023-time-01",
+        "technician_name": "Elara Moss",
+        "notes": "Checked Outlook signature defaults and adjusted reply/forward selection. Test not completed.",
+        "duration_seconds": 710,
+        "logged_at": "2026-10-20T11:40:00-07:00"
+      },
+      {
+        "time_entry_id": "synthetic-023-time-02",
+        "technician_name": "Elara Moss",
+        "notes": "No response. Closed.",
+        "duration_seconds": 270,
+        "logged_at": "2026-10-22T16:06:00-07:00"
+      }
+    ],
+    "inferred_products": [
+      "Outlook",
+      "Microsoft 365"
+    ]
+  },
+  {
+    "ticket_id": "synthetic-024",
+    "ticket_number": "SYN-1024",
+    "subject": "Business application freezes when submitting customer records",
+    "description": "An employee reports that a web-based customer management application freezes after submitting records. The main monitor stops updating, but the pointer still moves onto a second display. When the user reopens the browser, the submitted record sometimes already exists, causing uncertainty about whether the submission failed.",
+    "status": "being_worked_on",
+    "priority": "high",
+    "department_id": null,
+    "account_id": "account-024",
+    "account_name": "Starling Creek Services",
+    "category": "Workstations and business applications",
+    "tags": [],
+    "assigned_technician_name": "Dorian Hale",
+    "created_at": "2026-10-21T08:56:00-07:00",
+    "updated_at": "2026-10-23T09:42:00-07:00",
+    "resolved_at": null,
+    "resolution": null,
+    "original_url": "https://desk.example.invalid/agent/tickets/SYN-1024",
+    "conversations": [
+      {
+        "message_id": "synthetic-024-message-01",
+        "channel": "email",
+        "author_name": "Nira Pellan",
+        "body": "Every time I submit a customer update, my main screen freezes. The other monitor still works, and sometimes the customer record is saved anyway.",
+        "created_at": "2026-10-21T08:56:00-07:00"
+      },
+      {
+        "message_id": "synthetic-024-message-02",
+        "channel": "private_message",
+        "author_name": "Dorian Hale",
+        "body": "Reproduced visual freeze during browser submission. Task continued in background. Event records indicate possible display driver reset. Application-side processing still needs independent review.",
+        "created_at": "2026-10-21T10:42:00-07:00"
+      },
+      {
+        "message_id": "synthetic-024-message-03",
+        "channel": "email",
+        "author_name": "Nira Pellan",
+        "body": "It froze once again today. I didn't click submit a second time because I was worried about making duplicates.",
+        "created_at": "2026-10-22T14:24:00-07:00"
+      },
+      {
+        "message_id": "synthetic-024-message-04",
+        "channel": "private_message",
+        "author_name": "Dorian Hale",
+        "body": "Browser hardware acceleration disabled for a controlled test. No recurrence during brief observation. Longer user testing still needed.",
+        "created_at": "2026-10-23T09:42:00-07:00"
+      }
+    ],
+    "time_entries": [
+      {
+        "time_entry_id": "synthetic-024-time-01",
+        "technician_name": "Dorian Hale",
+        "notes": "Reviewed application behavior, browser version, display topology, and Windows event history. Observed that submitting a record caused one monitor to stop updating while the secondary display remained responsive. Confirmed that the test record existed on the application server after the browser recovered. Reviewed graphics driver information and documented the current display connections. No driver modifications made during the first session.",
+        "duration_seconds": 3340,
+        "logged_at": "2026-10-21T11:05:00-07:00"
+      },
+      {
+        "time_entry_id": "synthetic-024-time-02",
+        "technician_name": "Dorian Hale",
+        "notes": "- Checked available graphics driver package.\n- Reviewed browser extensions.\n- Tested application in a separate browser profile.\n- Reproduced issue once with original configuration.\n- No definite application error identified.",
+        "duration_seconds": 1935,
+        "logged_at": "2026-10-22T15:02:00-07:00"
+      },
+      {
+        "time_entry_id": "synthetic-024-time-03",
+        "technician_name": "Dorian Hale",
+        "notes": "Disabled browser hardware acceleration as a reversible diagnostic change. Submitted multiple test records with permission and confirmed the records were created without an observed freeze. Customer asked to monitor the workstation during normal workload. Insufficient observation period to declare the issue resolved.",
+        "duration_seconds": 1490,
+        "logged_at": "2026-10-23T09:36:00-07:00"
+      }
+    ],
+    "inferred_products": [
+      "Windows 11",
+      "Chromium-based browser",
+      "Intel integrated graphics"
+    ]
+  },
+  {
+    "ticket_id": "synthetic-025",
+    "ticket_number": "SYN-1025",
+    "subject": "Backup job fails after external storage reaches capacity",
+    "description": "A small business reports that its scheduled server backup has failed for several nights. The backup destination is an external drive with very little remaining space. The owner is unsure whether older backups can be safely removed.",
+    "status": "on_hold",
+    "priority": "high",
+    "department_id": null,
+    "account_id": "account-025",
+    "account_name": "Thornfield Workshop",
+    "category": "Security and backups",
+    "tags": [],
+    "assigned_technician_name": "Priya Solen",
+    "created_at": "2026-10-22T09:35:00-07:00",
+    "updated_at": "2026-10-23T10:18:00-07:00",
+    "resolved_at": null,
+    "resolution": null,
+    "original_url": "https://desk.example.invalid/agent/tickets/SYN-1025",
+    "conversations": [
+      {
+        "message_id": "synthetic-025-message-01",
+        "channel": "email",
+        "author_name": "Brina Solt",
+        "body": "Our server says the backup did not complete again. The external drive looks full. Can we just remove the older backups?",
+        "created_at": "2026-10-22T09:35:00-07:00"
+      },
+      {
+        "message_id": "synthetic-025-message-02",
+        "channel": "private_message",
+        "author_name": "Priya Solen",
+        "body": "Backup destination has insufficient free space. Retention requirements and offsite recovery coverage not yet verified. No backups should be deleted until approved.",
+        "created_at": "2026-10-22T11:08:00-07:00"
+      },
+      {
+        "message_id": "synthetic-025-message-03",
+        "channel": "private_message",
+        "author_name": "Priya Solen",
+        "body": "Owner reviewing replacement storage purchase and retention requirements. Backup remains incomplete. Ticket placed on hold pending decision.",
+        "created_at": "2026-10-23T10:18:00-07:00"
+      }
+    ],
+    "time_entries": [
+      {
+        "time_entry_id": "synthetic-025-time-01",
+        "technician_name": "Priya Solen",
+        "notes": "Reviewed backup job history, destination capacity, and available VSS information. Confirmed that recent scheduled backups were unsuccessful and available destination storage was below the backup application's required amount. Checked whether other backup destinations were documented; could not verify a current offsite recovery copy. No data deleted. Recommended confirming retention obligations and testing recovery capability before changing the backup configuration.",
+        "duration_seconds": 2780,
+        "logged_at": "2026-10-22T11:20:00-07:00"
+      },
+      {
+        "time_entry_id": "synthetic-025-time-02",
+        "technician_name": "Priya Solen",
+        "notes": "Prepared replacement storage recommendation, documented current backup failures, and requested customer approval. Awaiting response.",
+        "duration_seconds": 1115,
+        "logged_at": "2026-10-23T10:10:00-07:00"
+      }
+    ],
+    "inferred_products": [
+      "Windows Server Backup",
+      "external USB storage",
+      "VSS"
+    ]
+  }
+]
