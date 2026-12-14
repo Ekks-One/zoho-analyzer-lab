@@ -166,9 +166,5 @@ def find_similar_tickets(tickets, current_ticket, limit=5):
     ranked_result = rank_tickets(result_list)
     return ranked_result[:limit]
     
-        
-
-tickets = load_tickets("tickets.json")
-print(
-find_similar_tickets(tickets,tickets[5]))
+    
     
