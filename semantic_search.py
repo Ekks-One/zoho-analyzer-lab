@@ -24,13 +24,13 @@ def semantic_similarity(query, ticket_text):
 def generate_ticket_embeddings(tickets):
     ticket_texts = []
     for ticket in tickets:
-        text = extract_ticket_text(ticket)
+        text = extract_subject_description(ticket)
         ticket_texts.append(text)
     #Return generated embedding list 
     return generate_embeddings(ticket_texts)
 
 #Extract Subject and Description from a specific ticket
-def extract_ticket_text(ticket):
+def extract_subject_description(ticket):
     subject = get_field(ticket, "subject", "")
     description = get_field(ticket, "description", "")
     #Return it as a String
@@ -39,7 +39,7 @@ def extract_ticket_text(ticket):
 # Gets similiarty score between a ticket and tickets in database
 def compare_ticket_embeddings(current_ticket, historical_embeddings):
     # Get text from ticket and generate numerical embedding comparing it to the other tickets
-    ticket = extract_ticket_text(current_ticket)
+    ticket = extract_subject_description(current_ticket)
     ticket_embeddings = generate_embeddings(ticket)
     similarity_scores = model.similarity(ticket_embeddings, historical_embeddings)
     #Return all the scores
@@ -62,39 +62,3 @@ def find_semantic_matches(tickets, current_ticket, historical_embeddings, limit=
 
     return score_list[:limit]
 
-
-
-tickets = load_tickets("tickets.json")
-embeddings = generate_ticket_embeddings(tickets)
-
-current_ticket = tickets[5]
-
-keyword_results = find_similar_tickets(tickets, current_ticket)
-
-semantic_results = find_semantic_matches(
-    tickets, current_ticket, embeddings
-)
-
-print(f"\nCurrent ticket: {current_ticket['subject']}")
-
-print("\nKEYWORD RESULTS")
-print("-" * 60)
-print("Ticket ID | Subject | Score")
-
-for result in keyword_results:
-    print(
-        f"{result['Ticket']['ticket_id']} | "
-        f"{result['Ticket']['subject']} | "
-        f"{result['Score']}"
-    )
-
-print("\nSEMANTIC RESULTS")
-print("-" * 60)
-print("Ticket ID | Subject | Score")
-
-for result in semantic_results:
-    print(
-        f"{result['Ticket']['ticket_id']} | "
-        f"{result['Ticket']['subject']} | "
-        f"{result['Score']:.4f}"
-    )

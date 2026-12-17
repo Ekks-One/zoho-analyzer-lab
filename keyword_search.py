@@ -102,7 +102,7 @@ def get_field(ticket, field, return_type):
         return return_type
     return text
 
-def extract_ticket_text(ticket):
+def extract_all_ticket_text(ticket):
     ticket_text_list = []
     subject = get_field(ticket, "subject", "")
     description = get_field(ticket, "description", "")

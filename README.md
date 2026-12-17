@@ -183,6 +183,82 @@ The goal is to bridge traditional IT service management with modern information 
 
 ## Project Status
 
-**In active development — early proof of concept.**
+## Retrieval Evaluation
 
-The current implementation establishes the foundation for historical ticket retrieval. Semantic search, AI-assisted troubleshooting recommendations, and live API integration are planned for future development.
+Three retrieval algorithms were implemented and evaluated to determine
+their effectiveness in identifying relevant historical IT support tickets.
+
+### Search Methods
+
+- **Keyword Search:** Counts overlapping unique tokens after tokenization
+  and stop word removal.
+- **BM25 Search:** Uses BM25S with stemming, term frequency weighting,
+  inverse document frequency, and document length normalization.
+- **Semantic Search:** Uses Sentence Transformers (`all-MiniLM-L6-v2`)
+  and cosine similarity to identify contextually related tickets.
+
+### Testing Methodology
+
+- 25 synthetic IT support tickets representing common MSP workflows.
+- Each ticket was individually used as a search query.
+- All three algorithms compared the subject and description fields.
+- The current ticket was excluded from its own search results.
+- Each algorithm returned up to five relevant historical tickets.
+- A total of 375 retrieved results were examined.
+
+### Results
+
+| Capability | Keyword | BM25 | Semantic |
+|---|---|---|---|
+| Exact keyword matching | Moderate | Strong | Moderate |
+| Contextual similarity | Weak | Weak | Strong |
+| Differently worded symptoms | Weak | Moderate | Strong |
+| Technical relevance | Weak | Moderate | Moderate |
+
+These assessments are qualitative observations rather than formally
+validated accuracy measurements.
+
+### Retrieval Overlap
+
+| Search Methods | Average Top-5 Overlap |
+|---|---:|
+| Keyword and BM25 | 55.2% |
+| Keyword and Semantic | 39.2% |
+| BM25 and Semantic | 56.8% |
+
+BM25 and semantic search agreed on the highest-ranked result in only
+7 of the 25 test queries, suggesting that both methods provide
+complementary retrieval capabilities.
+
+### Key Findings
+
+- Semantic search generally performed better at identifying related
+  symptoms expressed using different terminology.
+- BM25 improved upon basic keyword matching in several cases and
+  retrieved potentially relevant technical incidents missed by
+  semantic search.
+- All three algorithms occasionally returned unrelated tickets due
+  to overlapping terminology or misleading problem descriptions.
+- Preliminary hybrid ranking experiments showed that agreement
+  between retrieval algorithms does not necessarily guarantee
+  higher relevance.
+- Returning a fixed number of results can introduce irrelevant
+  historical tickets when insufficient useful matches exist.
+
+### Limitations
+
+- Testing currently relies on a small, synthetic dataset.
+- Results have not been validated against production ticket data.
+- Relevance assessments are qualitative and have not yet been measured
+  using a formally labeled evaluation dataset.
+- Retrieval currently considers only ticket subjects and descriptions,
+  leaving conversations, technician notes, and resolutions unexplored.
+
+### Next Steps
+
+- Implement and evaluate Reciprocal Rank Fusion (RRF).
+- Investigate contextual reranking.
+- Incorporate technician notes, conversations, and resolution history.
+- Introduce relevance filtering to avoid returning unrelated tickets.
+- Evaluate retrieval performance using authorized historical ticket data.
+- Generate evidence-based troubleshooting recommendations.
