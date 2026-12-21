@@ -1,9 +1,13 @@
 import torch
 from sentence_transformers import SentenceTransformer
-from keyword_search import get_field, load_tickets
-from keyword_search import find_similar_tickets
 
 model = SentenceTransformer("all-MiniLM-L6-v2")
+
+def get_field(ticket, field, return_type):
+    text = ticket.get(field)
+    if text is None:
+        return return_type
+    return text
 
 # Convert text into numerical embeddings
 def generate_embeddings(text):

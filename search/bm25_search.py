@@ -1,35 +1,28 @@
 import bm25s
 import Stemmer
-from semantic_search import *
+import json
 
 
 stemmer = Stemmer.Stemmer("english")
-# Requirements
-# - Extract the subject and description from each ticket.
-# - Preserve the original ticket order.
-# - Tokenize the extracted text using BM25S.
-# - Apply your stemmer.
-# - Initialize and index the BM25 retriever.
-# - Return the retriever so we can reuse it for future searches.
 
+def load_tickets(file_path):
+    with open(file_path, 'r') as file:
+        tickets = json.load(file)
 
-##### Test Code to show how it works
-# corpus = [
-#     "a cat is a feline and likes to purr",
-#     "a dog is the human's best friend and loves to play",
-#     "a bird is a beautiful animal that can fly",
-# ]
+    return tickets
 
-# # Tokenzie the corpus and index it
-# corpus_tokens = bm25s.tokenize(corpus)
-# retriever = bm25s.BM25(corpus=corpus)
-# retriever.index(corpus_tokens)
+def get_field(ticket, field, return_type):
+    text = ticket.get(field)
+    if text is None:
+        return return_type
+    return text
 
-# # You can now search the corpus with a query
-# query = "does the fish purr like a cat?"
-# query_tokens = bm25s.tokenize(query)
-# docs, scores = retriever.retrieve(query_tokens, k=2)
-# print(f"Best result (score: {scores[0, 0]:.2f}): {docs[0, 0]}")
+def extract_subject_description(ticket):
+    subject = get_field(ticket, "subject", "")
+    description = get_field(ticket, "description", "")
+    #Return it as a String
+    return subject + "\n" + description
+
 tickets = load_tickets("tickets.json")
 
 def tokenize_tickets(tickets):

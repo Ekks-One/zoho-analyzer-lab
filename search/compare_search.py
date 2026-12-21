@@ -1,6 +1,6 @@
-from keyword_search import load_tickets, find_similar_tickets
-from semantic_search import generate_ticket_embeddings, find_semantic_matches
-from bm25_search import tokenize_tickets, find_bm25_matches
+from search.keyword_search import load_tickets, find_similar_tickets
+from semantic_search import generate_ticket_embeddings
+from search.bm25_search import tokenize_tickets
 
 
 def print_results(title, results):
