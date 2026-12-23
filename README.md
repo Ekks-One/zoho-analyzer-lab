@@ -255,3 +255,6 @@ The long-term goal is to transform previously documented troubleshooting experie
 ## Project Status
 
 Active development — retrieval experimentation and Zoho Desk API integration.
+
+<img width="648" height="587" alt="image" src="https://github.com/user-attachments/assets/9845b784-f847-4bbf-958c-dd84059eadb7" />
+
