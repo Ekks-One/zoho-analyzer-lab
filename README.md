@@ -1,104 +1,127 @@
+
 # Ticket Intelligence
 
-An AI-powered IT troubleshooting assistant designed to leverage historical support tickets and provide context-aware, evidence-backed troubleshooting recommendations.
+An experimental IT support knowledge retrieval system designed to help technicians identify relevant historical support tickets and leverage previous troubleshooting experience.
 
 ## Overview
 
-IT support technicians frequently encounter problems that have already been investigated or resolved in previous support tickets. Manually searching through thousands of historical incidents can be inefficient, especially when tickets describe similar problems using different terminology.
+IT support technicians frequently encounter technical issues that have already been investigated or resolved in previous support tickets. Finding these incidents manually can be inefficient, particularly when similar problems are described using different terminology.
 
-Ticket Intelligence aims to streamline this process by automatically analyzing an active support ticket, retrieving relevant historical incidents, and recommending actionable troubleshooting steps based on previous findings.
+Ticket Intelligence aims to bridge that gap by combining information retrieval, semantic similarity, and eventually AI-assisted troubleshooting recommendations.
 
-Zoho Desk serves as the intended source of truth, while the application operates as an independent troubleshooting intelligence layer.
+Zoho Desk is the intended source of truth, while Ticket Intelligence operates as an independent, supplementary analysis layer.
 
-## Objectives
+## Current Capabilities
 
-- Reduce time spent manually searching historical support tickets.
-- Identify similar incidents based on technical context rather than keyword matching alone.
-- Leverage previously successful troubleshooting methods.
-- Recognize unsuccessful or already attempted troubleshooting steps.
-- Provide actionable recommendations supported by historical evidence.
-- Minimize manual prompting and context gathering.
+### Ticket Processing
 
-## Application Workflow
+- JSON-based ticket ingestion
+- Ticket retrieval by ID
+- Ticket status filtering and aggregation
+- Extraction of ticket subjects, descriptions, conversations, and technician notes
 
-1. Receive or select an active support ticket.
-2. Extract relevant technical context.
-3. Search the historical ticket backlog.
-4. Retrieve and rank the most relevant incidents.
-5. Analyze historical troubleshooting attempts and resolutions.
-6. Optionally cross-reference findings with external technical documentation.
-7. Present up to five actionable troubleshooting recommendations with supporting evidence.
+### Information Retrieval
 
-## Current Features
+- Keyword-based relevance scoring
+- BM25 retrieval with stemming and term weighting
+- Semantic retrieval using sentence embeddings
+- Ticket-to-ticket similarity comparison
+- Ranked search results with configurable result limits
+- Automatic exclusion of the query ticket from its own results
 
-- JSON-based ticket data ingestion.
-- Ticket retrieval and status filtering.
-- Nested ticket context extraction.
-- Text tokenization and stop-word removal.
-- Keyword-based relevance scoring.
-- Historical ticket searching and ranking.
-- Ticket-to-ticket similarity comparison.
-- Configurable result limits.
-- Automatic exclusion of the selected ticket from its own search results.
+Current retrieval experiments use ticket subjects and descriptions.
+
+### Zoho Desk Integration
+
+- OAuth 2.0 authorization code exchange
+- Refresh token authentication
+- In-memory access token caching
+- Expiration-aware token refresh
+- Environment-based credential configuration
+
+Live ticket retrieval and automated testing are currently in development.
 
 ## Technology Stack
 
-| Technology | Purpose | Status |
-|---|---|---|
-| Python | Backend development | Implemented |
-| JSON | Synthetic ticket dataset | Implemented |
-| scikit-learn | Weighted keyword retrieval | Planned |
-| Sentence Transformers | Semantic similarity | Planned |
-| Large Language Models | Evidence-backed recommendations | Planned |
-| PySide6 | Desktop interface | Planned integration |
-| Zoho Desk API | Live ticket retrieval | Planned |
+| Technology | Purpose | |---|---|
+| Python 3.12+ | Core application development |
+| JSON | Synthetic ticket dataset |
+| BM25S | Statistical information retrieval |
+| PyStemmer | Text stemming |
+| Sentence Transformers | Semantic embeddings |
+| PyTorch | Similarity scoring and ranking |
+| Requests | HTTP requests and OAuth integration |
+| python-dotenv | Environment variable management |
+| pytest | Automated testing |
+| Zoho Desk API | Planned live ticket ingestion |
 
-## Development Roadmap
+## Retrieval Methodology
 
-### Phase 1 — Information Retrieval
+Three retrieval approaches have been implemented to evaluate their effectiveness in identifying related IT support incidents.
 
-- [x] Load and process historical ticket data
-- [x] Implement ticket retrieval and filtering
-- [x] Implement text preprocessing
-- [x] Develop baseline keyword relevance scoring
-- [x] Implement search result ranking
-- [x] Evaluate baseline search performance
-- [x] Implement ticket-to-ticket comparison
-- [ ] Validate ticket-to-ticket retrieval
-- [ ] Implement semantic similarity
-- [ ] Develop hybrid retrieval and contextual reranking
-- [ ] Evaluate retrieval accuracy
+### Keyword Search
 
-### Phase 2 — Troubleshooting Intelligence
+Calculates relevance using overlapping unique tokens after tokenization and stop-word removal.
 
-- [ ] Extract historical troubleshooting evidence
-- [ ] Identify successful and unsuccessful troubleshooting attempts
-- [ ] Recognize previously attempted steps in active tickets
-- [ ] Consolidate duplicate solutions
-- [ ] Generate evidence-backed recommendations
-- [ ] Rank up to five actionable solutions
+### BM25 Search
 
-### Phase 3 — External Research
+Uses term frequency, inverse document frequency, document length normalization, and stemming to identify relevant historical tickets.
 
-- [ ] Generate sanitized technical search queries
-- [ ] Retrieve relevant technical documentation
-- [ ] Cross-reference historical solutions with external sources
-- [ ] Integrate internal and external evidence
+### Semantic Search
 
-### Phase 4 — Application Integration
+Uses the `all-MiniLM-L6-v2` Sentence Transformer model and cosine similarity to identify tickets with related technical context, even when different terminology is used.
 
-- [ ] Integrate desktop interface
-- [ ] Implement authorized Zoho Desk API integration
-- [ ] Develop ticket synchronization and indexing
-- [ ] Implement data security and access controls
-- [ ] Evaluate real-world workflow improvements
+## Preliminary Evaluation
+
+The retrieval algorithms were evaluated using a synthetic dataset representing common MSP support scenarios.
+
+### Methodology
+
+- 25 synthetic IT support tickets
+- Each ticket independently used as a retrieval query
+- Subject and description used for comparison
+- Query ticket excluded from its own results
+- Five results returned per algorithm for each query
+- 375 total retrieved results
+
+### Average Top-5 Retrieval Overlap
+
+| Retrieval Methods | Average Overlap |
+|---|---:|
+| Keyword and BM25 | 55.2% |
+| Keyword and Semantic | 39.2% |
+| BM25 and Semantic | 56.8% |
+
+BM25 and semantic search agreed on the highest-ranked result in 7 of the 25 queries.
+
+### Observations
+
+- Semantic retrieval demonstrated potential for identifying similar symptoms expressed using different terminology.
+- BM25 improved upon basic keyword matching in several cases.
+- Different retrieval methods surfaced complementary historical incidents.
+- All approaches occasionally retrieved unrelated tickets.
+- Returning a fixed number of results can introduce irrelevant matches when insufficient related incidents exist.
+
+These observations are preliminary and qualitative. Retrieval overlap measures agreement between algorithms rather than retrieval accuracy.
+
+Detailed experimental outputs are available in `search_results.txt`.
 
 ## Project Structure
 
 ```text
-ticket-intelligence/
-├── main.py
+zoho-analyzer-lab/
+├── search/
+│   ├── __init__.py
+│   ├── keyword_search.py
+│   ├── bm25_search.py
+│   ├── semantic_search.py
+│   └── compare_search.py
+├── tests/
+│   ├── __init__.py
+│   └── test_zoho_auth.py
+├── zoho_auth.py
 ├── tickets.json
+├── search_results.txt
 ├── README.md
 └── .gitignore
 ```
@@ -107,40 +130,38 @@ ticket-intelligence/
 
 ### Prerequisites
 
-- Python 3.10 or newer
+- Python 3.12 or newer
 - Git
 
 ### Installation
 
-Clone the repository and navigate to the project directory.
-
 ```bash
-git clone <repository-url>
-cd ticket-intelligence
+git clone https://github.com/Ekks-One/zoho-analyzer-lab.git
+cd zoho-analyzer-lab
+
+python -m venv .venv
 ```
 
-Run the current prototype:
+Activate the virtual environment on Windows:
 
-```bash
-python main.py
+```powershell
+.venv\Scripts\Activate.ps1
 ```
 
-The current implementation uses Python's standard library and does not require external dependencies.
+Install the current dependencies:
 
-## Example Usage
+```bash
+python -m pip install bm25s PyStemmer sentence-transformers torch requests python-dotenv pytest
+```
 
-Retrieve historical tickets using a search query:
+### Example Usage
+
+From the repository root, use the Python interpreter to retrieve similar tickets from the synthetic dataset:
 
 ```python
+from search.keyword_search import load_tickets, find_similar_tickets
+
 tickets = load_tickets("tickets.json")
-
-results = search_tickets(tickets, "Microsoft 365")
-ranked_results = rank_tickets(results)
-```
-
-Retrieve similar historical incidents using an existing ticket:
-
-```python
 current_ticket = tickets[0]
 
 results = find_similar_tickets(
@@ -153,112 +174,87 @@ for result in results:
     print(result["Score"], result["Ticket"]["subject"])
 ```
 
-## Evaluation
+### Zoho Authentication
 
-The project maintains a baseline keyword retrieval implementation to measure improvements introduced by more advanced retrieval techniques.
+Zoho integration requires authorized API credentials configured in a local `.env` file.
 
-Future evaluation will focus on:
+```env
+ZOHO_CLIENT_ID=
+ZOHO_CLIENT_SECRET=
+ZOHO_ACCOUNTS_URL=
+ZOHO_AUTH_CODE=
+ZOHO_REFRESH_TOKEN=
+```
 
-- Top-K retrieval relevance
-- Semantic similarity accuracy
-- False positives and false negatives
-- Historical evidence accuracy
-- Recommendation quality
-- Troubleshooting efficiency
-- Search performance and scalability
+Credentials must never be committed to version control.
+
+With a valid refresh token and the required configuration, the authentication module can be tested using:
+
+```bash
+python zoho_auth.py
+```
+
+The search comparison runner and automated test suite are currently being refactored.
+
+## Development Roadmap
+
+### Phase 1 — Information Retrieval
+
+- [x] Synthetic ticket ingestion
+- [x] Ticket processing and text extraction
+- [x] Keyword retrieval
+- [x] BM25 retrieval
+- [x] Semantic retrieval
+- [x] Preliminary algorithm comparison
+- [ ] Formally labeled relevance evaluation
+- [ ] Hybrid retrieval using Reciprocal Rank Fusion
+- [ ] Relevance filtering and contextual reranking
+
+### Phase 2 — Zoho Desk Integration
+
+- [x] OAuth authorization and token exchange
+- [x] Refresh token implementation
+- [x] Access token caching
+- [ ] Automated authentication tests
+- [ ] Live ticket retrieval
+- [ ] Ticket data normalization
+- [ ] Paginated historical ticket ingestion
+- [ ] Incremental synchronization
+
+### Phase 3 — Troubleshooting Intelligence
+
+- [ ] Retrieve technician notes and conversation history
+- [ ] Extract successful and unsuccessful troubleshooting attempts
+- [ ] Identify steps already attempted in active tickets
+- [ ] Generate evidence-backed troubleshooting recommendations
+- [ ] Integrate internal documentation and SOPs
+- [ ] Cross-reference authorized external technical documentation
+
+### Phase 4 — Application Integration
+
+- [ ] Persistent ticket storage and indexing
+- [ ] Desktop interface integration
+- [ ] Access controls and data security
+- [ ] Real-world retrieval evaluation
+- [ ] Technician workflow and usability testing
 
 ## Data Privacy
 
-Development currently uses synthetic support ticket data.
+Development currently uses synthetic support tickets.
 
-Live ticket integration will require appropriate authorization, secure credential management, and safeguards to protect confidential client information.
+Production integration will require appropriate authorization, secure credential management, access controls, and safeguards for confidential client information.
 
-Zoho Desk will remain the source of truth. The application is intended to provide supplementary analysis and recommendations rather than replace or modify the ticketing platform.
+Ticket Intelligence is intended to supplement Zoho Desk rather than replace it or modify its records.
 
 ## Project Motivation
 
-This project was inspired by practical IT support workflows and the challenges of retrieving useful troubleshooting knowledge from large historical ticket repositories.
+This project is inspired by practical IT support workflows and the challenges of retrieving useful technical knowledge from historical support incidents.
 
-The goal is to bridge traditional IT service management with modern information retrieval, natural language processing, and artificial intelligence to improve technician efficiency and knowledge accessibility.
+The long-term goal is to transform previously documented troubleshooting experiences into an accessible internal knowledge resource that improves technician efficiency, reduces repeated investigations, and preserves institutional knowledge.
 
 ## Project Status
 
-## Retrieval Evaluation
+Active development — retrieval experimentation and Zoho Desk API integration.
 
-Three retrieval algorithms were implemented and evaluated to determine
-their effectiveness in identifying relevant historical IT support tickets.
+<img width="648" height="587" alt="image" src="https://github.com/user-attachments/assets/9845b784-f847-4bbf-958c-dd84059eadb7" />
 
-### Search Methods
-
-- **Keyword Search:** Counts overlapping unique tokens after tokenization
-  and stop word removal.
-- **BM25 Search:** Uses BM25S with stemming, term frequency weighting,
-  inverse document frequency, and document length normalization.
-- **Semantic Search:** Uses Sentence Transformers (`all-MiniLM-L6-v2`)
-  and cosine similarity to identify contextually related tickets.
-
-### Testing Methodology
-
-- 25 synthetic IT support tickets representing common MSP workflows.
-- Each ticket was individually used as a search query.
-- All three algorithms compared the subject and description fields.
-- The current ticket was excluded from its own search results.
-- Each algorithm returned up to five relevant historical tickets.
-- A total of 375 retrieved results were examined.
-
-### Results
-
-| Capability | Keyword | BM25 | Semantic |
-|---|---|---|---|
-| Exact keyword matching | Moderate | Strong | Moderate |
-| Contextual similarity | Weak | Weak | Strong |
-| Differently worded symptoms | Weak | Moderate | Strong |
-| Technical relevance | Weak | Moderate | Moderate |
-
-These assessments are qualitative observations rather than formally
-validated accuracy measurements.
-
-### Retrieval Overlap
-
-| Search Methods | Average Top-5 Overlap |
-|---|---:|
-| Keyword and BM25 | 55.2% |
-| Keyword and Semantic | 39.2% |
-| BM25 and Semantic | 56.8% |
-
-BM25 and semantic search agreed on the highest-ranked result in only
-7 of the 25 test queries, suggesting that both methods provide
-complementary retrieval capabilities.
-
-### Key Findings
-
-- Semantic search generally performed better at identifying related
-  symptoms expressed using different terminology.
-- BM25 improved upon basic keyword matching in several cases and
-  retrieved potentially relevant technical incidents missed by
-  semantic search.
-- All three algorithms occasionally returned unrelated tickets due
-  to overlapping terminology or misleading problem descriptions.
-- Preliminary hybrid ranking experiments showed that agreement
-  between retrieval algorithms does not necessarily guarantee
-  higher relevance.
-- Returning a fixed number of results can introduce irrelevant
-  historical tickets when insufficient useful matches exist.
-
-### Limitations
-
-- Testing currently relies on a small, synthetic dataset.
-- Results have not been validated against production ticket data.
-- Relevance assessments are qualitative and have not yet been measured
-  using a formally labeled evaluation dataset.
-- Retrieval currently considers only ticket subjects and descriptions,
-  leaving conversations, technician notes, and resolutions unexplored.
-
-### Next Steps
-
-- Implement and evaluate Reciprocal Rank Fusion (RRF).
-- Investigate contextual reranking.
-- Incorporate technician notes, conversations, and resolution history.
-- Introduce relevance filtering to avoid returning unrelated tickets.
-- Evaluate retrieval performance using authorized historical ticket data.
-- Generate evidence-based troubleshooting recommendations.
