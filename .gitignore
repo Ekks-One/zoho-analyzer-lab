@@ -1,5 +1,23 @@
-.vscode/
-.venv/
+# Python and testing
 __pycache__/
-.env
 *.pyc
+.pytest_cache/
+
+# Editor settings
+.vscode/
+
+# Credentials
+.env
+.env.*
+!.env.example
+
+# Local ticket data and databases
+data/
+*.db
+*.sqlite
+*.sqlite3
+*.db-wal
+*.db-shm
+*.db-journal
+tickets.json
+search_results.txt
