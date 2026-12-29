@@ -18,7 +18,10 @@ def initialize_database():
             ticket_number TEXT NOT NULL,
             subject TEXT,
             description TEXT,
-            status TEXT
+            status TEXT,
+            modified_at TEXT,
+            time_entries_synced_at TEXT,
+            conversations_synced_at TEXT
         )
     """)
 
@@ -43,6 +46,17 @@ def initialize_database():
         )
     """)
 
+    #Index for converstations
+    cursor.execute("""
+        CREATE INDEX IF NOT EXISTS conversations_lookup
+        ON conversations(ticket_id)
+    """)
+
+    cursor.execute("""
+        CREATE INDEX IF NOT EXISTS time_entry_lookup
+        ON time_entries(ticket_id)
+    """)
+
     connection.commit()
     connection.close()
 
@@ -63,29 +77,70 @@ def ticket_exists(ticket_id):
 
 def save_tickets(tickets):
     connection = sqlite3.connect(DB_PATH)
-    cursor = connection.cursor()
-    # Convert ticket dictionaries into tuples
+
     rows = [
         (
             ticket["id"],
             ticket["ticketNumber"],
             ticket.get("subject"),
             ticket.get("description"),
-            ticket.get("status")
+            ticket.get("status"),
+            ticket.get("modifiedTime")
         )
         for ticket in tickets
     ]
-    
-    # Insert rows into the database
-    cursor.executemany("""
-        INSERT INTO tickets (
-            id, ticket_number, subject, description, status
+
+    try:
+        connection.executemany("""
+            INSERT INTO tickets (
+                id, ticket_number, subject,
+                description, status, modified_at
+            )
+            VALUES (?, ?, ?, ?, ?, ?)
+        """, rows)
+
+        connection.commit()
+
+    finally:
+        connection.close()
+
+def save_time_entries(ticket_id, time_entries):
+    rows = [
+        (
+            entry["id"],
+            ticket_id,
+            entry.get("description"),
+            entry.get("executedTime")
         )
-        VALUES (?, ?, ?, ?, ?)
-    """, rows)
+        for entry in time_entries
+    ]
 
-    connection.commit()
-    connection.close()
+    connection = sqlite3.connect(DB_PATH)
 
-if __name__ == "__main__":
-    print("hi")
+    try:
+        connection.execute("PRAGMA foreign_keys = ON")
+
+        #Insert time entry into database, if already exists update in table
+        connection.executemany("""
+            INSERT INTO time_entries (
+                id, ticket_id, notes, executed_time
+            )
+            VALUES (?, ?, ?, ?)
+
+            
+            ON CONFLICT(id) DO UPDATE SET
+                ticket_id = excluded.ticket_id,
+                notes = excluded.notes,
+                executed_time = excluded.executed_time
+        """, rows)
+
+        #Update Sync timestamp
+        connection.execute("""
+            UPDATE tickets
+            SET time_entries_synced_at = CURRENT_TIMESTAMP
+            WHERE id = ?
+        """, (ticket_id,))
+        connection.commit()
+
+    finally:
+        connection.close()
