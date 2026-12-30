@@ -6,7 +6,12 @@ from storage.ticket_repository import (
     initialize_database,
     ticket_exists,
     save_tickets,
-    save_time_entries
+    save_time_entries,
+    get_pending_time_entry_tickets,
+    time_entries_synced,
+    save_conversations,
+    get_pending_conversation_tickets,
+    conversations_synced
 )
 
 load_dotenv()
@@ -14,6 +19,9 @@ load_dotenv()
 ZOHO_ORG_ID = os.getenv("ZOHO_ORG_ID")
 ZOHO_DESK_API_URL = os.getenv("ZOHO_DESK_API_URL")
 
+#TICKET METHODS
+
+#Get Tickets from Zoho
 def get_tickets(limit=50, status="Closed"):
 
     headers = {
@@ -52,6 +60,7 @@ def sync_tickets(limit=5):
     save_tickets(new_tickets)
 
     return len(new_tickets)
+
 
 def get_time_entries(ticket_id):
     headers = {
@@ -100,12 +109,101 @@ def get_time_entries(ticket_id):
 
     return entries
 
-def sync_time_entries(ticket_id):
-    if not ticket_exists(ticket_id):
-        raise ValueError("Ticket must be stored before syncing time entries")
+def sync_time_entries(ticket_id, force=False):
+    initialize_database()
+
+    if time_entries_synced(ticket_id) and not force:
+        return 0
 
     time_entries = get_time_entries(ticket_id)
 
     save_time_entries(ticket_id, time_entries)
 
     return len(time_entries)
+
+def sync_pending_time_entries():
+    initialize_database()
+
+    pending_tickets = get_pending_time_entry_tickets()
+
+    total_entries = 0
+
+    for ticket_id in pending_tickets:
+        total_entries += sync_time_entries(ticket_id)
+
+    return total_entries
+
+def get_conversations(ticket_id):
+    headers = {
+        "Authorization": f"Zoho-oauthtoken {get_access_token()}",
+        "orgId": ZOHO_ORG_ID
+    }
+
+    conversations = []
+    offset = 0
+    limit = 100
+
+    while True:
+        response = requests.get(
+            f"{ZOHO_DESK_API_URL}/tickets/{ticket_id}/conversations",
+            headers=headers,
+            params={
+                "from": offset,
+                "limit": limit
+            },
+            timeout=10
+        )
+
+        response.raise_for_status()
+
+        print(
+            "Conversation credits used:",
+            response.headers.get("X-Rate-Limit-Request-Weight-v3")
+        )
+
+        if response.status_code == 204:
+            break
+
+        batch = response.json()["data"]
+        conversations.extend(batch)
+
+        if len(batch) < limit:
+            break
+
+        offset += len(batch)
+
+    return conversations
+
+def sync_conversations(ticket_id, force=False):
+    initialize_database()
+
+    if conversations_synced(ticket_id) and not force:
+        return 0
+
+    conversations = get_conversations(ticket_id)
+
+    save_conversations(ticket_id, conversations)
+
+    return len(conversations)
+
+def sync_pending_conversations():
+    initialize_database()
+
+    pending_tickets = get_pending_conversation_tickets()
+
+    total_conversations = 0
+
+    for ticket_id in pending_tickets:
+        total_conversations += sync_conversations(ticket_id)
+
+    return total_conversations
+
+if __name__ == "__main__":
+    saved_tickets = sync_tickets(limit=5)
+    print(f"Saved {saved_tickets} new tickets")
+
+    saved_entries = sync_pending_time_entries()
+    print(f"Synchronized {saved_entries} time entries")
+
+    saved_conversations = sync_pending_conversations()
+    print(f"Synchronized {saved_conversations} conversations")

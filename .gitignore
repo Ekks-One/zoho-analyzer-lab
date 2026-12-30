@@ -19,5 +19,6 @@ data/
 *.db-wal
 *.db-shm
 *.db-journal
+.venv/
 tickets.json
 search_results.txt

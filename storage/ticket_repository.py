@@ -144,3 +144,125 @@ def save_time_entries(ticket_id, time_entries):
 
     finally:
         connection.close()
+
+def get_pending_time_entry_tickets():
+    connection = sqlite3.connect(DB_PATH)
+
+    try:
+        rows = connection.execute("""
+            SELECT id
+            FROM tickets
+            WHERE time_entries_synced_at IS NULL
+        """).fetchall()
+
+        return [row[0] for row in rows]
+
+    finally:
+        connection.close()
+
+def time_entries_synced(ticket_id):
+    connection = sqlite3.connect(DB_PATH)
+
+    try:
+        row = connection.execute("""
+            SELECT time_entries_synced_at
+            FROM tickets
+            WHERE id = ?
+        """, (ticket_id,)).fetchone()
+
+        if row is None:
+            raise ValueError("Ticket does not exist")
+
+        return row[0] is not None
+
+    finally:
+        connection.close()
+
+def save_conversations(ticket_id, conversations):
+    rows = []
+
+    for conversation in conversations:
+        content = conversation.get("content")
+
+        if content is None:
+            content = conversation.get("summary")
+
+        visibility = conversation.get("visibility")
+
+        if visibility is None:
+            if "isPublic" in conversation:
+                visibility = (
+                    "public"
+                    if conversation["isPublic"]
+                    else "private"
+                )
+
+        rows.append((
+            conversation["id"],
+            ticket_id,
+            conversation.get("type"),
+            content,
+            visibility
+        ))
+
+    connection = sqlite3.connect(DB_PATH)
+
+    try:
+        connection.execute("PRAGMA foreign_keys = ON")
+
+        connection.executemany("""
+            INSERT INTO conversations (
+                id, ticket_id, type, content, visibility
+            )
+            VALUES (?, ?, ?, ?, ?)
+
+            ON CONFLICT(id) DO UPDATE SET
+                ticket_id = excluded.ticket_id,
+                type = excluded.type,
+                content = excluded.content,
+                visibility = excluded.visibility
+        """, rows)
+
+        connection.execute("""
+            UPDATE tickets
+            SET conversations_synced_at = CURRENT_TIMESTAMP
+            WHERE id = ?
+        """, (ticket_id,))
+
+        connection.commit()
+
+    finally:
+        connection.close()
+
+def get_pending_conversation_tickets():
+    connection = sqlite3.connect(DB_PATH)
+
+    try:
+        rows = connection.execute("""
+            SELECT id
+            FROM tickets
+            WHERE conversations_synced_at IS NULL
+        """).fetchall()
+
+        return [row[0] for row in rows]
+
+    finally:
+        connection.close()
+
+def conversations_synced(ticket_id):
+    connection = sqlite3.connect(DB_PATH)
+
+    try:
+        row = connection.execute("""
+            SELECT conversations_synced_at
+            FROM tickets
+            WHERE id = ?
+        """, (ticket_id,)).fetchone()
+
+        if row is None:
+            raise ValueError("Ticket does not exist")
+
+        return row[0] is not None
+
+    finally:
+        connection.close()
