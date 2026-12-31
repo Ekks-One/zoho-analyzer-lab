@@ -23,28 +23,52 @@ ZOHO_DESK_API_URL = os.getenv("ZOHO_DESK_API_URL")
 
 #Get Tickets from Zoho
 def get_tickets(limit=50, status="Closed"):
+    tickets = []
+    offset = 0
 
-    headers = {
-        "Authorization": f"Zoho-oauthtoken {get_access_token()}",
-        "orgId": ZOHO_ORG_ID
-    }
+    while len(tickets) < limit:
 
-    response = requests.get(
-        f"{ZOHO_DESK_API_URL}/tickets",
-        headers=headers,
-        params={"limit": limit, 
-                "status": status, 
-                "sortBy": "-createdTime"
-                },
-        timeout=10
-    )
+        page_limit = min(100, limit - len(tickets))
 
-    response.raise_for_status()
-    data = response.json()
+        headers = {
+            "Authorization": f"Zoho-oauthtoken {get_access_token()}",
+            "orgId": ZOHO_ORG_ID
+        }
 
-    for ticket in data["data"]:
-        print(ticket["ticketNumber"], ticket["id"])
-    return data["data"]
+        response = requests.get(
+            f"{ZOHO_DESK_API_URL}/tickets",
+            headers=headers,
+            params={
+                "from": offset,
+                "limit": page_limit,
+                "status": status,
+                "sortBy": "-createdTime",
+                "fields": "id,ticketNumber,subject,status,modifiedTime"
+            },
+            timeout=10
+        )
+
+        response.raise_for_status()
+
+        print(
+            "Ticket credits used:",
+            response.headers.get("X-Rate-Limit-Request-Weight-v3")
+        )
+
+        if response.status_code == 204:
+            break
+
+        batch = response.json()["data"]
+        tickets.extend(batch)
+
+        print(f"Retrieved {len(tickets)}/{limit} tickets")
+
+        if len(batch) < page_limit:
+            break
+
+        offset += len(batch)
+
+    return tickets
 
 
 def sync_tickets(limit=5):
@@ -52,14 +76,7 @@ def sync_tickets(limit=5):
 
     tickets = get_tickets(limit)
 
-    new_tickets = [
-        ticket for ticket in tickets
-        if not ticket_exists(ticket["id"])
-    ]
-
-    save_tickets(new_tickets)
-
-    return len(new_tickets)
+    return save_tickets(tickets)
 
 
 def get_time_entries(ticket_id):
@@ -117,7 +134,7 @@ def sync_time_entries(ticket_id, force=False):
 
     time_entries = get_time_entries(ticket_id)
 
-    save_time_entries(ticket_id, time_entries)
+    save_time_entries(ticket_id, time_entries, replace=True)
 
     return len(time_entries)
 
@@ -182,7 +199,7 @@ def sync_conversations(ticket_id, force=False):
 
     conversations = get_conversations(ticket_id)
 
-    save_conversations(ticket_id, conversations)
+    save_conversations(ticket_id, conversations, replace = True)
 
     return len(conversations)
 
@@ -199,8 +216,8 @@ def sync_pending_conversations():
     return total_conversations
 
 if __name__ == "__main__":
-    saved_tickets = sync_tickets(limit=5)
-    print(f"Saved {saved_tickets} new tickets")
+    saved_tickets = sync_tickets(limit=100)
+    print(f"Saved {saved_tickets} new or updated tickets")
 
     saved_entries = sync_pending_time_entries()
     print(f"Synchronized {saved_entries} time entries")
